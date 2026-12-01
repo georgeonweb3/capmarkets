@@ -10,7 +10,7 @@ No other prediction market in this hackathon can say that. Every other market le
 
 ## The number
 
-**15/15 chase attempts refused, $0.00 over the cap.** Plus, from the same day: 7/7 integration tests green against live devnet, 4 live markets, 47.5 USDC of guarded volume, 0.95 USDC of pm-AMM fees, 26 on-chain refusals in total. All of it re-derivable from the program and market addresses below.
+**15/15 chase attempts refused, $0.00 over the cap.** Plus, from the same day: 7/7 integration tests green against live devnet, 4 live markets, 59 USDC of guarded volume, 1.18 USDC of pm-AMM fees, 26 on-chain refusals in total. All of it re-derivable from the program and market addresses below.
 
 ## How it works
 
@@ -52,10 +52,10 @@ Counted by [`app/traction.cjs`](app/traction.cjs) from the guard program and mar
 | Metric | Dec 1 |
 |---|---|
 | Traders through the guard | 4 |
-| Guarded trades landed | 10 |
+| Guarded trades landed | 14 |
 | On-chain refusals | 26 |
-| Guarded volume | 47.5 USDC |
-| pm-AMM fees generated (2%) | 0.95 USDC |
+| Guarded volume | 59 USDC |
+| pm-AMM fees generated (2%) | 1.18 USDC |
 
 Honest read: this is Day 1 traction, mostly our own agent, test trader, and tilt trader. The markets stay open until Dec 4–5 and the numbers above are re-derived from chain at submission time, not typed in. Devnet play money, labelled as such everywhere. Real-money mainnet volume would be stronger; we had $0 to seed it, and the $1,000 bounty is an investment, not a grant, so spending real USDC to chase it would be the wrong trade.
 
@@ -102,9 +102,9 @@ Sponsor bounty (Best use of the PREDICT pm-AMM), judged mostly on traction:
 | Criterion | Where it is satisfied |
 |---|---|
 | Real users | Traction board (live, from chain); Phantom trade path on the demo page; agent + tilt traders on-chain |
-| Trades | 10 guarded trades Day 1, each a real pm-AMM swap through the CPI; signatures in `evidence/` |
-| Volume | 47.5 USDC guarded volume Day 1, parsed from guard instructions by `app/traction.cjs` |
-| Fees on the pm-AMM | 0.95 USDC Day 1 (2% of USDC leg); grows with volume |
+| Trades | 14 guarded trades Day 1, each a real pm-AMM swap through the CPI; signatures in `evidence/` |
+| Volume | 59 USDC guarded volume Day 1, parsed from guard instructions by `app/traction.cjs` |
+| Fees on the pm-AMM | 1.18 USDC Day 1 (2% of USDC leg); grows with volume |
 | pm-AMM as core, not a side feature | Every trade is a pm-AMM swap; creation, pricing, settlement, claims all pm-AMM; "Why the pm-AMM" above |
 | Working code + public repo | This repo; guard deployed; `node app/test-devnet.cjs` reproduces the proof |
 | Short demo | Demo video + live page with the breach button |

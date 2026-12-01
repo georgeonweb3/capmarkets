@@ -6,3 +6,13 @@ app/node_modules/
 app/*-keypair.json
 build*.log
 .anchor/
+video/*.mp4
+video/*.wav
+video/seg/
+video/vo/
+video/frame-*.png
+video/video-only.mp4
+video/mix.wav
+video/bed.wav
+video/thud.wav
+video/vo-track.wav

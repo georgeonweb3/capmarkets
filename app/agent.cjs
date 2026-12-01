@@ -53,9 +53,20 @@ function patchConfirm(connection) {
 }
 
 async function send(connection, tx, signers, skipPreflight = false) {
-  const sig = await connection.sendTransaction(tx, signers, { skipPreflight });
-  const r = await connection.confirmTransaction(sig);
-  return { sig, ok: !r.value.err, err: r.value.err };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const sig = await connection.sendTransaction(tx, signers, { skipPreflight });
+    try {
+      const r = await connection.confirmTransaction(sig);
+      return { sig, ok: !r.value.err, err: r.value.err };
+    } catch (e) {
+      const st = await connection.getSignatureStatuses([sig], { searchTransactionHistory: true });
+      const s = st.value[0];
+      if (s && !s.err) return { sig, ok: true, err: null };
+      if (s && s.err) return { sig, ok: false, err: s.err };
+      console.log(`  tx ${sig.slice(0, 8)} not landed, resending (attempt ${attempt + 2})`);
+    }
+  }
+  throw new Error("send failed after 3 attempts");
 }
 
 function u64le(n) { const b = Buffer.alloc(8); b.writeBigUInt64LE(BigInt(n)); return b; }
