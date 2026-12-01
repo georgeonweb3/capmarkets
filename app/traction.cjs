@@ -1,0 +1,90 @@
+/**
+ * traction.cjs — CapMarkets traction numbers read from devnet chain state.
+ * Per market: transactions touching the market PDA, unique signers,
+ * guarded volume (parsed from guard trade instructions), pm-AMM fees (2%).
+ * Writes evidence/traction-<date>.json. These are the numbers the README
+ * and submission quote; judges can re-derive them from the PDAs.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const { Connection, PublicKey } = require("@solana/web3.js");
+
+const APP = __dirname;
+const ROOT = path.resolve(APP, "..");
+const RPC = "https://api.devnet.solana.com";
+const PM_AMM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
+const SWAP_DISC = Buffer.from([248, 198, 158, 145, 225, 117, 135, 200]);
+
+function guardId() {
+  const toml = fs.readFileSync(path.join(ROOT, "Anchor.toml"), "utf8");
+  return new PublicKey(toml.match(/capmarkets\s*=\s*"([^"]+)"/)[1]);
+}
+
+async function main() {
+  const connection = new Connection(RPC, "confirmed");
+  const GUARD_ID = guardId();
+  const { markets } = JSON.parse(fs.readFileSync(path.join(APP, "markets.json"), "utf8"));
+
+  const perMarket = [];
+  const allTraders = new Set();
+  let totalVolumeMicro = 0, totalGuardedTrades = 0, totalRefusals = 0;
+
+  // Guard-wide: parse every guard trade instruction.
+  const guardSigs = await connection.getSignaturesForAddress(GUARD_ID, { limit: 500 });
+  const guardTrades = [];
+  for (const s of guardSigs) {
+    const tx = await connection.getTransaction(s.signature, { maxSupportedTransactionVersion: 0 });
+    if (!tx) continue;
+    const keys = tx.transaction.message.staticAccountKeys;
+    const payer = keys[0].toBase58();
+    for (const ix of tx.transaction.message.compiledInstructions) {
+      if (!keys[ix.programIdIndex].equals(GUARD_ID)) continue;
+      const data = Buffer.from(ix.data);
+      if (data.length < 20) continue; // init_cap has no swap payload
+      const amount = Number(data.readBigUInt64LE(8));
+      // market = remaining account index 1 of the swap (signer, market, ...)
+      const marketKey = keys[ix.accountKeyIndexes[3]]; // [trader, capPda, signer, market, ...]
+      guardTrades.push({ sig: s.signature, payer, amount, market: marketKey ? marketKey.toBase58() : null, ok: !s.err });
+      if (!s.err) { totalVolumeMicro += amount; totalGuardedTrades++; allTraders.add(payer); }
+      else totalRefusals++;
+    }
+  }
+
+  for (const m of markets) {
+    const sigs = await connection.getSignaturesForAddress(new PublicKey(m.marketPda), { limit: 500 });
+    const ok = sigs.filter((s) => !s.err);
+    const mine = guardTrades.filter((t) => t.market === m.marketPda);
+    perMarket.push({
+      name: m.name,
+      marketPda: m.marketPda,
+      transactions: ok.length,
+      guardedTrades: mine.filter((t) => t.ok).length,
+      refusals: mine.filter((t) => !t.ok).length,
+      guardedVolumeMicro: mine.filter((t) => t.ok).reduce((a, t) => a + t.amount, 0),
+      traders: [...new Set(mine.filter((t) => t.ok).map((t) => t.payer))].length,
+    });
+  }
+
+  const traction = {
+    when: new Date().toISOString(),
+    cluster: "devnet",
+    guard: GUARD_ID.toBase58(),
+    totals: {
+      traders: allTraders.size,
+      guardedTrades: totalGuardedTrades,
+      refusals: totalRefusals,
+      guardedVolumeMicro: totalVolumeMicro,
+      guardedVolumeUsdc: totalVolumeMicro / 1e6,
+      pmAmmFeesUsdc: (totalVolumeMicro / 1e6) * 0.02,
+    },
+    perMarket,
+  };
+  const out = path.join(ROOT, "evidence", `traction-${new Date().toISOString().slice(0, 10)}.json`);
+  const tmp = out + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(traction, null, 2)); fs.renameSync(tmp, out);
+  console.log(JSON.stringify(traction, null, 2));
+  console.log("evidence:", out);
+}
+
+main().catch((e) => { console.error("TRACTION FAILED:", e); process.exit(1); });

@@ -1,0 +1,29 @@
+{
+  "when": "2026-12-01T12:00:10.501Z",
+  "program": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
+  "trader": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV",
+  "market": "pmmuuV6dzFJZDoort7G1cGeyXDx8yzqYvVomWS1r14n",
+  "capMicro": 10000000,
+  "guardedTradeSig": "WmfQ1pQNzYvjhAm1ygkpuVETM6PHgWS6kp9y939V6XLT8BKv2Kj58HmkUN6PKjJbqFxsPBrCqPRfWfm4jUdK2kv",
+  "capAfterTrade": {
+    "owner": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV",
+    "dailyCapMicro": 10000000,
+    "spentTodayMicro": 1000000,
+    "day": 20788,
+    "trades": 1
+  },
+  "overCapSig": "d81nfVykTR3QN9ewwN8GmNhCrF7wdKVNuwaUYfsc3grdXhjfxrLf4W8ZBsyvg8YKeZSjZCCmVxd22nCdVNdxhGJ",
+  "overCapRefused": true,
+  "overCapLogs": [
+    "Program log: AnchorError thrown in src/lib.rs:117. Error Code: CapExceeded. Error Number: 6000. Error Message: Daily cap exceeded: this trade would breach the trader's daily loss cap..",
+    "Program HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN failed: custom program error: 0x1770"
+  ],
+  "capFinal": {
+    "owner": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV",
+    "dailyCapMicro": 10000000,
+    "spentTodayMicro": 1000000,
+    "day": 20788,
+    "trades": 1
+  },
+  "overCapMovedFunds": false
+}

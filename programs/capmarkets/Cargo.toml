@@ -1,0 +1,23 @@
+[package]
+name = "capmarkets"
+version = "0.1.0"
+description = "CapMarkets — the prediction market that cannot drain you. Solana Perps & Prediction Markets hackathon, Dec 1-5 2026."
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "capmarkets"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = { version = "=1.2.2", features = ["init-if-needed"] }

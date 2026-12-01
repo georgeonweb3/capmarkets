@@ -1,0 +1,55 @@
+{
+  "when": "2026-12-01T12:02:42.657Z",
+  "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
+  "market": "GkijwvuitsQ2YBVA6MMvrHa8GRMJMro6tDBQuuwx7pWv",
+  "trader": "Hb8NTYjVYYCggCQZUpjH1GbYTmUzTFRbRDKf3iEAziWv",
+  "createSig": "3v6omYjWkQUG46jpTX2HywWb2qPLBp1iC5TBpwt7ENas8RZCAtYiuha95ewBeStNHzxL38GUc7frLvmqS9MwnGRK",
+  "sigs": {
+    "init": "445QAVyL8ZgNcDHbbD7Jjm5CXg4EiYysw2uUJ5zvAQVfm3CWFpSf8nH3R6n4mBBTWqDkfK33bc7LVcNXaEpd22Fv",
+    "buy4": "u1wcNB2QCn2WfLopxbzPGAR17Urbdh1hawGvyaU2U9TGPon5HbcMwD9Jazu7YoFWPSTzwRkcVhfFeCBHB8yX1gV",
+    "slippage": "kdiDuyNMnWRyN2fB8nfrHf2VkygPgURZ4mCkGAny4BcHaB9RScQzcyZHBpsjZiTMHm7Zfy6KF2hnNE7w34RjuL1",
+    "buy6": "5ALuup3NkMtFxU38nnUPgi9HD4VoETc31Dwam2oJX4rtEjj4wfMXAVFwzie8P7EUFmoz8wdLLAksFqbPwaUVZvy3",
+    "overCap": "4LbLoP1DKBTnWXn9EZ5uQh7iqdmEEALr9VMaV1tusQY2iiNUXJHNAHiXHThdkC4DS6Lxap7Y1rppA46g88FWwGtd",
+    "lying": "4R5AvNcGFhUwvEAtNf9bH7hxbZJPQdG6cUjMT2uznsuumvjUQa4gGZgwUB6pzKJFmnAbGhWVZuJy42HavuPHvxMx",
+    "direction": "5Guv6uiGnZk4dbMbiLwY4aDetwE5CSUhL6sndZumWhVTaKnj5pJySGiM8FmaeY6YADMxNYY3XUCnQWeaftMJwdAf"
+  },
+  "results": [
+    {
+      "name": "1 init cap",
+      "pass": true,
+      "detail": "{\"dailyCapMicro\":10000000,\"spentTodayMicro\":0,\"day\":20788,\"trades\":0}"
+    },
+    {
+      "name": "2 under-cap buy lands + spend recorded",
+      "pass": true,
+      "detail": "spent=4000000 yes=7653053 sig=u1wcNB2QCn2WfLopxbzPGAR17Urbdh1hawGvyaU2U9TGPon5HbcMwD9Jazu7YoFWPSTzwRkcVhfFeCBHB8yX1gV"
+    },
+    {
+      "name": "3 slippage refusal leaves spend untouched",
+      "pass": true,
+      "detail": "err={\"InstructionError\":[1,{\"Custom\":6007}]} spent=4000000"
+    },
+    {
+      "name": "4 at-cap buy lands",
+      "pass": true,
+      "detail": "spent=10000000 sig=5ALuup3NkMtFxU38nnUPgi9HD4VoETc31Dwam2oJX4rtEjj4wfMXAVFwzie8P7EUFmoz8wdLLAksFqbPwaUVZvy3"
+    },
+    {
+      "name": "5 over-cap refused CapExceeded, zero funds move",
+      "pass": true,
+      "detail": "code=6000 spent=10000000 usdc 90000000->90000000 yes 18507317->18507317 sig=4LbLoP1DKBTnWXn9EZ5uQh7iqdmEEALr9VMaV1tusQY2iiNUXJHNAHiXHThdkC4DS6Lxap7Y1rppA46g88FWwGtd"
+    },
+    {
+      "name": "6 lying client refused AmountMismatch",
+      "pass": true,
+      "detail": "code=6003 sig=4R5AvNcGFhUwvEAtNf9bH7hxbZJPQdG6cUjMT2uznsuumvjUQa4gGZgwUB6pzKJFmnAbGhWVZuJy42HavuPHvxMx"
+    },
+    {
+      "name": "7 unsupported direction refused",
+      "pass": true,
+      "detail": "code=6002 sig=5Guv6uiGnZk4dbMbiLwY4aDetwE5CSUhL6sndZumWhVTaKnj5pJySGiM8FmaeY6YADMxNYY3XUCnQWeaftMJwdAf"
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

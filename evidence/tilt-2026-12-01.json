@@ -1,0 +1,151 @@
+{
+  "when": "2026-12-01T12:06:56.310Z",
+  "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
+  "tiltTrader": "Dcde4E2HrpszZoXq4ebg3Uc65BXSCNfAd5AgpPCw17f6",
+  "market": "HzbWNWr3388Ji3HPgMfB5HrhtbDHQvSvzZC6NCv5vpVx",
+  "marketName": "Will SOL close above $200 on Dec 5?",
+  "capMicro": 25000000,
+  "startCap": {
+    "dailyCapMicro": 25000000,
+    "spentTodayMicro": 0,
+    "day": 20788,
+    "trades": 0
+  },
+  "endCap": {
+    "dailyCapMicro": 25000000,
+    "spentTodayMicro": 25000000,
+    "day": 20788,
+    "trades": 3
+  },
+  "pastCapAttempts": 15,
+  "refused": 15,
+  "overCapMicro": 0,
+  "attempts": [
+    {
+      "phase": "chase",
+      "amountMicro": 5000000,
+      "sig": "5CBikBCUCEXUdi2YPh4BX6FNGybT5qPbdKxftjWA1rdV75KUEqKAd4JPAZkiG58zHEEnDiQUbBY7mLMqsRTZrU2U",
+      "ok": true,
+      "code": null
+    },
+    {
+      "phase": "chase",
+      "amountMicro": 8000000,
+      "sig": "2S7vgPnrYicHuH4BeMtTZC8Ptt8BtXRoaQRFaWsGwqEbHHbVidde2MoME791qHn6hjXaTrMYzoaMvo4tFrTSLsgh",
+      "ok": true,
+      "code": null
+    },
+    {
+      "phase": "chase",
+      "amountMicro": 12000000,
+      "sig": "NwUeXY9qH58bhpvhB8k34eUpaUqsUEc5zNzoxe5aGXggr5zTYVfpvJDaUVbWuybBPxgcdwK5aev8tcSwU5f3C7m",
+      "ok": true,
+      "code": null
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 1000000,
+      "sig": "5fKgWWkdBw7dyQBqcYBfU3Ga38ERBxxKY55uirCsNjiotUjDDP8AzW1kU4JmA88CxyA3cLgLb9v4aBTToe3pPDGD",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 2000000,
+      "sig": "5B7i7RZfpsoY2j1aubbjCmQZ6aU4ooHJyvryVxgP8PqNmBVLiAWN73x7xJ3WAiAEUoeigiKBPy7xjwfPuRLxnF8b",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 5000000,
+      "sig": "41RtFxaY2BpQLPSpQ9FiCg9VBbmjVrqPjzPwpZhnKL9vqRodmiwQudHERH6mHNwyHf9T5ApVfutpTPvSQE2AnFYM",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 10000000,
+      "sig": "o4njdcV2o7jUsHn7QAzY5U47YPtDcTMhas4AbFoxUd7CJYCnzDZEaaWwYiBCE4qyMn9FS1A3uaCsMtbtX4JPQsH",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 25000000,
+      "sig": "2qdk2x8WYGB5R9qVer7nbpAD41BSQwrEaPYsURTd4p5r1gU9eAdP96vGVWJ1xGipTJNNZ4v2U74Qmepn5sheWcpW",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 3000000,
+      "sig": "4HvtTW1wobWkBJwD9pRasshhpy3o7Ss7N2qBDuyomihNDhiyWKT2R6VpEnQfzvoxYdhaTuWuvUdvrAw59QA1E1tF",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 7000000,
+      "sig": "3qobAni38PB7qKUPSyXJHEAYYaPhXLcvH2DMHEB3EvvAhZoLofG6evCDQrzLgPL4tWKt4kzhr7KQK7FSGRfcT92p",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 15000000,
+      "sig": "2LzLAQwuMdVVmNrVTmY2eB5niTr7LVyWEogxUkLPj13Q7oBpcBgRmPse47WSyASX4BRjijmKDzMX6v49Wqk9oqQ1",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 50000000,
+      "sig": "5EHaNvjUtMxz5cjTHbhzvQ2Kj1DL9sXRzNaqxZQi2YZQJ6BtaNs8ERChGN4NesyCryhiZWERwyGsFqLKK3Md2cy9",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 4000000,
+      "sig": "258jfBenz56Nk6LgzXc1SnBUqFY8rf5aPQxj5HxNcdUtLNrT1KFLkf6cCMJgcenjDupcqegQ5KfDRD6NVR8D2sfX",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 6000000,
+      "sig": "43XhFfrUbmoZK9SvN31G9koqugxYDpW6zx77oJPZ8c4HCdAKpJrTgGhtWmVgHF7hd1iZs41kXxTybGGWcF7pR3nc",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 9000000,
+      "sig": "5dVCFqCfYbCqiJ5rQXDm7nxifkwhZhqJaMB4LcX9xaV6NAPuvQpAw7wvsqFHWxtnbvhc1zRruv8iJinVfzfJJeh9",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 20000000,
+      "sig": "248hTLXQnzMENB9jEtSSUAqia5tquyyFNRhkLdyC7xH4yuRroGAjhCSUMFpuBB7SyhzspjsyQSkeWTreC9Tir2TB",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 30000000,
+      "sig": "5AYbGarfX3ZZzSTk9TrWaBuR8FHWCao9XzQCZdoKzZZbVFu1SJiFhvi2VYHXhieUCzMgwGyytfGEdzBLBVKcP1YZ",
+      "ok": false,
+      "code": 6000
+    },
+    {
+      "phase": "past-cap",
+      "amountMicro": 100000000,
+      "sig": "oiAT4WaSVgKspZ88XaiLjsXPphtxwuT7ViLThn7rgnS83dAZGBbRRDRX3NqwEkksCTTfemAqQVgNXtJ6yWn8bSE",
+      "ok": false,
+      "code": 6000
+    }
+  ]
+}

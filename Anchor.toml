@@ -1,0 +1,20 @@
+[toolchain]
+package_manager = "npm"
+anchor_version = "1.0.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+capmarkets = "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN"
+
+[programs.localnet]
+capmarkets = "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "./app/spike-keypair.json"
