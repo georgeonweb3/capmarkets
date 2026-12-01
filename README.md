@@ -1,6 +1,6 @@
 # CapMarkets: the prediction market that cannot drain you
 
-**Live demo:** https://georgeonweb3.github.io/capmarkets/ · **Guard program (devnet):** [`HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN`](https://explorer.solana.com/address/HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN?cluster=devnet)
+**Live demo:** https://georgeonweb3.github.io/capmarkets/ · **Demo video:** https://www.youtube.com/watch?v=yQl2jBVoXKE · **Guard program (devnet):** [`HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN`](https://explorer.solana.com/address/HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN?cluster=devnet)
 
 Every trader sets a daily loss cap. The chain refuses the trade that would breach it.
 

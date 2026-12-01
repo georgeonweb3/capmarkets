@@ -29,7 +29,7 @@ Try it: open the demo, connect Phantom on devnet, set a cap, trade, then press "
 
 **Demo URL:** https://georgeonweb3.github.io/capmarkets/
 
-**Demo video URL:** [fill after upload]
+**Demo video URL:** https://www.youtube.com/watch?v=yQl2jBVoXKE
 
 **Guard program:** HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN (devnet)
 
