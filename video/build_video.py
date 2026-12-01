@@ -204,7 +204,7 @@ def frame_s7(t, dur):
         y = 220 + i * 130
         rrect(d, [300, y, 1620, y + 105], 14, fill=CARD, outline=LINE, width=2)
         fade(d, (340, y + 30), q, font(B, 38), TXT, a)
-        fade(d, (1420, y + 30), p, font(B, 38), ACC, a)
+        pw = d.textlength(p, font=font(B, 38)); fade(d, (1620 - pw - 40, y + 30), p, font(B, 38), ACC, a)
     vol = 59.0 * ease((t - 3.6) / 1.6); fees = 1.18 * ease((t - 3.6) / 1.6)
     center(d, 800, f"{vol:.1f} USDC guarded volume · {fees:.2f} USDC pm-AMM fees · 26 refusals", font(B, 46), TXT, ease((t - 3.4) / 0.5))
     center(d, 880, "prices captured Dec 1, 12:52 UTC · counted from guard program transactions", font(R, 36), MUT, ease((t - 5.0) / 0.5))
