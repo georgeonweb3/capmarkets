@@ -10,7 +10,7 @@ No other prediction market in this hackathon can say that. Every other market le
 
 ## The number
 
-**15/15 chase attempts refused, $0.00 over the cap.** Plus: 7/7 integration tests green against live devnet, 4 live markets, and by the Dec 3 chain read 70.5 USDC of guarded volume, 1.41 USDC of pm-AMM fees, 26 on-chain refusals in total. All of it re-derivable from the program and market addresses below.
+**15/15 chase attempts refused, $0.00 over the cap.** Plus: 7/7 integration tests green against live devnet, 9 live markets (including a commitment-vault launch), and by the Dec 3 chain read 70.5 USDC of guarded volume, 1.41 USDC of pm-AMM fees, 31 on-chain refusals in total. All of it re-derivable from the program and market addresses below.
 
 ## How it works
 
