@@ -19,7 +19,7 @@ How it works: every trade is a PREDICT pm-AMM swap. Our guard program sits in fr
 
 The pm-AMM is the product's market engine, not a side feature: market creation, pricing, liquidity, settlement, and claims all go through it, via the official SDK. Our markets are short and seeded at 50%, exactly where the pm-AMM beats a generic AMM: outcome tokens get more volatile near 50% and near expiry, and the pm-AMM is built for that (uniform LVR, liquidity withdrawn as sqrt(T-t)).
 
-Traction (devnet, counted from chain, refreshed at submission): 4 traders, 14 guarded trades, 26 on-chain refusals, 59 USDC guarded volume, 1.18 USDC pm-AMM fees on Day 1. Four live markets (BTC Dec 4, SOL Dec 5, ETH Dec 5, and a meta market on this submission). 7/7 integration tests green against live devnet, including zero-funds-move verification on refusal and a lying-client AmountMismatch case.
+Traction (devnet, counted from chain, refreshed at submission): 4 traders, 18 guarded trades, 26 on-chain refusals, 70.5 USDC guarded volume, 1.41 USDC pm-AMM fees as of Dec 3. Four live markets (BTC Dec 4, SOL Dec 5, ETH Dec 5, and a meta market on this submission). 7/7 integration tests green against live devnet, including zero-funds-move verification on refusal and a lying-client AmountMismatch case.
 
 Honest limits: devnet play money (we had $0 to seed mainnet, and the sponsor bounty is an investment, not a grant). v1 guards USDC-in buys; the cap counts USDC spent, not mark-to-market loss (conservative: it binds earlier than true loss). Resolution is by the creator against a named public source, with the resolution transaction public. The pm-AMM is unaudited; we inherit that and say so.
 
