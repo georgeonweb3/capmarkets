@@ -195,6 +195,22 @@ async function refreshMarkets() {
   }
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Public RPC throttling makes getTransaction return null or throw (429)
+// for individual signatures. Retry with backoff so one throttled fetch
+// cannot silently drop a trader or volume from the board.
+async function getTxWithRetry(signature) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const tx = await connection.getTransaction(signature, { maxSupportedTransactionVersion: 0 });
+      if (tx) return tx;
+    } catch (e) { /* throttled or transient; retry below */ }
+    await sleep(300 * (attempt + 1));
+  }
+  return null;
+}
+
 async function refreshTraction() {
   let totalTrades = 0, totalVolume = 0;
   const traders = new Set();
@@ -208,7 +224,7 @@ async function refreshTraction() {
     const guardSigs = await connection.getSignaturesForAddress(GUARD_ID, { limit: 200 });
     for (const s of guardSigs) {
       if (s.err) continue;
-      const tx = await connection.getTransaction(s.signature, { maxSupportedTransactionVersion: 0 });
+      const tx = await getTxWithRetry(s.signature);
       if (!tx) continue;
       traders.add(tx.transaction.message.staticAccountKeys[0].toBase58());
       for (const ix of tx.transaction.message.compiledInstructions) {
@@ -217,6 +233,7 @@ async function refreshTraction() {
           totalVolume += Number(new DataView(ix.data.buffer, ix.data.byteOffset + 8, 8).getBigUint64(0, true));
         }
       }
+      await sleep(120); // pace calls to stay under public-RPC rate limits
     }
   } catch (e) {}
   const fees = totalVolume * 0.02;
