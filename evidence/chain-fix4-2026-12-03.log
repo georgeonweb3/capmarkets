@@ -1,0 +1,103 @@
+chain-fix4 start 2026-12-03T17:55:22Z
+egress up at probe 49 2026-12-03T18:19:39Z
+warning: This `cargo-build-sbf` was installed with the Solana CLI. Install the latest version with `cargo install cargo-build-sbf`, then either delete or rename `/home/hatch/.local/share/solana/install/active_release/bin/cargo-build-sbf`, or place `/home/hatch/.cargo/bin` before `/home/hatch/.local/share/solana/install/active_release/bin` in your PATH.
+Downloading platform-tools v1.57
+[2026-12-03T18:20:24.840668039Z ERROR cargo_build_sbf::toolchain] Failed to install platform-tools: Failed to retrieve Github releases: error sending request for url (https://api.github.com/repos/anza-xyz/platform-tools/releases/tags/v1.57)
+== cargo-build-sbf --manifest-path programs/capmarkets/Cargo.toml --arch v3 --tools-version v1.57 --sbf-out-dir target/deploy ==
+warning: This `cargo-build-sbf` was installed with the Solana CLI. Install the latest version with `cargo install cargo-build-sbf`, then either delete or rename `/home/hatch/.local/share/solana/install/active_release/bin/cargo-build-sbf`, or place `/home/hatch/.cargo/bin` before `/home/hatch/.local/share/solana/install/active_release/bin` in your PATH.
+[2026-12-03T18:21:08.897574499Z WARN  cargo_build_sbf] Package 'capmarkets' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+Downloading platform-tools v1.57
+[2026-12-03T18:21:55.224528658Z ERROR cargo_build_sbf::toolchain] Failed to install platform-tools: error sending request for url (https://github.com/anza-xyz/platform-tools/releases/download/v1.57/platform-tools-linux-x86_64.tar.bz2)
+     It looks like the download has failed. If this is a persistent issue, try `cargo-build-sbf --install-only` to download from an alternative source.
+exit 1
+total 164K
+-rw------- 1 root nogroup  220 Dec  1 11:22 capmarkets-keypair.json
+-rwxrwx--- 1 root root    157K Dec  3 11:53 capmarkets.so
+== anchor idl build -o target/idl/capmarkets.json ==
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.56s
+     Running unittests src/lib.rs (target/debug/build/capmarkets/b6a4f9e2e50d373b/out/capmarkets-b6a4f9e2e50d373b)
+exit 0
+== node app/sol-consolidate.cjs ==
+agent-keypair.json 0.4921 SOL
+  -> spike 0.4421 4yLQyXQw
+tilt-keypair.json 0.4979 SOL
+  -> spike 0.4479 2Mcsnqu6
+arena-momentum-keypair.json 0.3987 SOL
+  -> spike 0.3487 62cLfmiz
+arena-contrarian-keypair.json 0.0000 SOL
+arena-value-keypair.json 0.0000 SOL
+arena-tilt2-keypair.json 0.0000 SOL
+spike SOL: 1.2611
+airdrop attempt 1 failed: Error: 410 Gone:  {"jsonrpc":"2.0","error":{"code": 410, "message":"The RPC faucet is closed on this cluster. Request te
+spike SOL: 1.2611
+airdrop attempt 2 failed: Error: 410 Gone:  {"jsonrpc":"2.0","error":{"code": 410, "message":"The RPC faucet is closed on this cluster. Request te
+spike SOL: 1.2611
+SOL CONSOLIDATE DONE 1.2611
+exit 0
+Warning: 'anchor upgrade' is deprecated. Use 'anchor program upgrade' instead.
+Buffer write failed: Data writes to account failed: RPC error: Error { request: Some(GetLatestBlockhash), kind: Reqwest(reqwest::Error { kind: Request, url: "https://api.devnet.solana.com/", source: TimedOut }) }
+Error: Data writes to account failed: RPC error: Error { request: Some(GetLatestBlockhash), kind: Reqwest(reqwest::Error { kind: Request, url: "https://api.devnet.solana.com/", source: TimedOut }) }
+GUARD UPGRADE FAILED (fix4)
+== node app/arena.cjs setup ==
+momentum 9cU9XRF8mwDjNJn4CB1hmXRAPNRV1LsHMHJJJGjBq1nn
+  SOL 0.050 mUSDC 960
+  funding 0.3 SOL + 0 mUSDC: 9V6it2QhnpXP8QnKuJ7Kfpvb62dAyfBX4FpUopTUymW1xS52vMtbixJoYnijaB7wFEnuSx9CxMm2V7QhWBXJmXB
+  cap 9u3QztMmBZQrgUEXDvmoqakfbiE3AUmeSAN4CDs9LR2y init sig: 4JSW8b5KP7hCxsWGQaW51SYvGsM78LkxTU9D4VbmMRFcCJhRyD6e67HY1UhEAndq7aFyNJuWUhCaHsM3RQ7Nh299
+contrarian 5wrrjgoatfJoHHPogErJgtTgsQ3VqinQsPn7DaVeLSRE
+  SOL 0.000 mUSDC 1000
+  funding 0.3 SOL + 0 mUSDC: 5qpwLmTizvw2DBSagkT4r64cqMioFkMdhcWxrzZ64Zvx8UKPLwRqpgGEBGFgefMEDUzCXUAnxtc3ykw2mHttPbfi
+  cap DpEzkeNxmigcv4PMGCtxyf1YU2MPMpnxMeL18bQFZJ7N init sig: 5LKbBG9EzuYD3kvq4rJd5Q8N5GcAnLpLb99BxRMQXG1yvthzGC6WDspAPMQVaFeaQkKj5uvXyN4W2KBne1zrT98D
+value 7k94yepG6FwxjGgCNemdpWRfsNWTMuj6FmrbCzHFg4uy
+  SOL 0.000 mUSDC 1000
+ARENA FAILED: SendTransactionError: Simulation failed. 
+Message: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1. 
+Logs: 
+[
+  "Program 11111111111111111111111111111111 invoke [1]",
+  "Transfer: insufficient lamports 249046500, need 300000000",
+  "Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8405:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Connection.sendRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8370:20)
+    at async Connection.sendTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8361:12)
+    at async send (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:49:17)
+    at async Object.fundFromSpike (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:261:13)
+    at async Object.setup (/home/hatch/workspace/scratch/solana-capmarkets/app/arena.cjs:54:74) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1',
+  transactionLogs: [
+    'Program 11111111111111111111111111111111 invoke [1]',
+    'Transfer: insufficient lamports 249046500, need 300000000',
+    'Program 11111111111111111111111111111111 failed: custom program error: 0x1'
+  ]
+}
+exit 1
+== node app/arena.cjs round ==
+Will BTC close above $100,000 on Dec 4? price 0.4588
+Will SOL close above $200 on Dec 5? price 0.4923
+ARENA FAILED: [TypeError: fetch failed] {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (node:internal/deps/undici/undici:7763:32)
+      at Timeout.onTick [as _onTimeout] (node:internal/deps/undici/undici:732:17)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT'
+  }
+}
+exit 1
+== node app/traction.cjs ==
+TRACTION FAILED: [TypeError: fetch failed] {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (node:internal/deps/undici/undici:7763:32)
+      at Timeout.onTick [as _onTimeout] (node:internal/deps/undici/undici:732:17)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT'
+  }
+}
+exit 1
+== node app/fill-frontend.cjs ==
+frontend filled: 9 markets, 0 arena agents
+exit 0
