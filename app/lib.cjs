@@ -163,27 +163,28 @@ function quoteSell(st, tokensMicro, side) {
 }
 
 async function ensureAtas(connection, client, traderKp, marketList) {
-  const tx = new Transaction();
-  let added = 0;
+  const ixs = [];
   for (const m of marketList) {
     const market = new PublicKey(m.marketPda || m);
     for (const mint of [client.yesMint(market), client.noMint(market), COLLATERAL_MINT]) {
       const ata = await getAssociatedTokenAddress(mint, traderKp.publicKey);
       if (!(await connection.getAccountInfo(ata))) {
-        tx.add(createAssociatedTokenAccountInstruction(traderKp.publicKey, ata, traderKp.publicKey, mint));
-        added++;
+        ixs.push(createAssociatedTokenAccountInstruction(traderKp.publicKey, ata, traderKp.publicKey, mint));
       }
     }
   }
   const daoAta = await getAssociatedTokenAddress(COLLATERAL_MINT, PROTOCOL_DAO, true);
   if (!(await connection.getAccountInfo(daoAta))) {
-    tx.add(createAssociatedTokenAccountInstruction(traderKp.publicKey, daoAta, PROTOCOL_DAO, COLLATERAL_MINT));
-    added++;
+    ixs.push(createAssociatedTokenAccountInstruction(traderKp.publicKey, daoAta, PROTOCOL_DAO, COLLATERAL_MINT));
   }
-  if (added === 0) return null;
-  const r = await send(connection, tx, [traderKp]);
-  if (!r.ok) throw new Error("ATA setup failed " + JSON.stringify(r.err));
-  return r.sig;
+  // Chunk: 9 markets × 3 mints overflows the 1232-byte tx limit in one tx.
+  for (let i = 0; i < ixs.length; i += 6) {
+    const tx = new Transaction();
+    ixs.slice(i, i + 6).forEach((ix) => tx.add(ix));
+    const r = await send(connection, tx, [traderKp]);
+    if (!r.ok) throw new Error("ensureAtas chunk failed " + JSON.stringify(r.err));
+  }
+  return ixs.length;
 }
 
 async function initCap(connection, GUARD_ID, traderKp, capMicro) {

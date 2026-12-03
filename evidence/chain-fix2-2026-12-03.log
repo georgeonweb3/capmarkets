@@ -171,3 +171,16 @@ exit 0
 == node app/fill-frontend.cjs ==
 frontend filled: 9 markets, 0 arena agents
 exit 0
+[main a974547] CapMarkets Dec 3: guard v2 live, arena round, vault market, traction + frontend refresh
+ 17 files changed, 800 insertions(+), 53 deletions(-)
+ create mode 100644 app/chain-fix.sh
+ create mode 100644 app/chain-fix2.sh
+ create mode 100644 app/faucet-topup.cjs
+ create mode 100644 app/fill-frontend.cjs
+ create mode 100644 app/vault-finish.cjs
+ create mode 100644 evidence/chain-fix-2026-12-03.log
+ create mode 100644 evidence/chain-fix2-2026-12-03.log
+ create mode 100644 evidence/vault-2026-12-03.json
+To https://github.com/georgeonweb3/capmarkets.git
+   9bab623..a974547  main -> main
+chain-fix2 done 2026-12-03T17:16:07Z
