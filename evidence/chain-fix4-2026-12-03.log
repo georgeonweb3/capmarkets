@@ -108,3 +108,5 @@ fatal: unable to access 'https://github.com/georgeonweb3/capmarkets.git/': Proxy
 PUSH FAILED
 chain-fix4 done 2026-12-03T18:56:10Z
 chain-fix4 start 2026-12-03T19:01:08Z
+chain-fix4 start 2026-12-03T19:45:42Z
+no egress window, aborting
