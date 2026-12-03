@@ -1,0 +1,390 @@
+{
+  "generated": "2026-12-03",
+  "description": "Offline LVR Monte Carlo for CapMarkets 'Why the pm-AMM' appendix. Gaussian score dynamics, arbitrageur-only flow, common random numbers.",
+  "seed": 20261203,
+  "params": {
+    "nPaths": 2000,
+    "V0": 200,
+    "sigmaPerSqrtDay": 1,
+    "L0": 501.326,
+    "cpmmK": 40000,
+    "lmsrB": 288.539,
+    "lpFeeRateVariant": 0.01,
+    "baseGridMinutes": 10,
+    "headline": {
+      "Tdays": 3,
+      "dtHours": 1
+    },
+    "feeTreatment": "Headline zero-fee (pure LVR). Fee variant credits LP 1% of arb notional (half of PREDICT 2% fee); arb ignores fee in trade decision (upper bound on fee offset)."
+  },
+  "checks": [
+    {
+      "name": "priceFromReserves round-trip (phiInv -> reserves -> price), P in [0.01,0.99]",
+      "value": 0.000004081136101461227,
+      "tol": 0.005,
+      "pass": true
+    },
+    {
+      "name": "poolValue(0.5, L0) = 200",
+      "value": 0,
+      "tol": 1e-9,
+      "pass": true
+    },
+    {
+      "name": "CPMM pool value at P=0.5 = 200 (k=V0^2)",
+      "value": 0,
+      "tol": 1e-9,
+      "pass": true
+    },
+    {
+      "name": "LMSR max loss b*ln2 = 200",
+      "value": 0,
+      "tol": 1e-9,
+      "pass": true
+    },
+    {
+      "name": "dynamic pm-AMM mean terminal wealth vs expectedTerminalWealth(200)=100 (z-score)",
+      "value": 0.171,
+      "tol": 3,
+      "pass": true
+    },
+    {
+      "name": "accounting E[cumLoss+W_T]=200 for dynamicPm (z-score)",
+      "value": 0.402,
+      "tol": 3.5,
+      "pass": true
+    },
+    {
+      "name": "accounting E[cumLoss+W_T]=200 for staticPm (z-score)",
+      "value": 1.715,
+      "tol": 3.5,
+      "pass": true
+    },
+    {
+      "name": "accounting E[cumLoss+W_T]=200 for cpmm (z-score)",
+      "value": 0.448,
+      "tol": 3.5,
+      "pass": true
+    },
+    {
+      "name": "accounting E[cumLoss+W_T]=200 for lmsr (z-score)",
+      "value": 0.912,
+      "tol": 3.5,
+      "pass": true
+    },
+    {
+      "name": "CPMM invariant x*y=k max rel err",
+      "value": 3.637978807091713e-16,
+      "tol": 1e-9,
+      "pass": true
+    },
+    {
+      "name": "LMSR marked wealth = b*H(P) max abs err (USDC)",
+      "value": 0,
+      "tol": 0.01,
+      "pass": true
+    },
+    {
+      "name": "static pm first-step LVR rate vs expectedDailyLvr (sim 35.82/day, SDK 33.33/day, rel err)",
+      "value": 0.075,
+      "tol": 0.15,
+      "pass": true
+    }
+  ],
+  "headline3dHourly": {
+    "dynamicPm": {
+      "mean": 99.66,
+      "se": 1.98,
+      "sd": 88.48,
+      "median": 71.49,
+      "p10": 24.85,
+      "p90": 209.25,
+      "worstDecileMean": 18.7,
+      "retainedPct": 49.83,
+      "shareBelow5pct": 0.35,
+      "meanWithFees": 105.61,
+      "retainedWithFeesPct": 52.8,
+      "meanFeeIncome": 5.95
+    },
+    "staticPm": {
+      "mean": 20.82,
+      "se": 1.99,
+      "sd": 88.8,
+      "median": 0,
+      "p10": 0,
+      "p90": 34.11,
+      "worstDecileMean": 0,
+      "retainedPct": 10.41,
+      "shareBelow5pct": 86.1,
+      "meanWithFees": 29.59,
+      "retainedWithFeesPct": 14.8,
+      "meanFeeIncome": 8.78
+    },
+    "cpmm": {
+      "mean": 28.77,
+      "se": 3,
+      "sd": 134.19,
+      "median": 0.01,
+      "p10": 0.01,
+      "p90": 78.92,
+      "worstDecileMean": 0.01,
+      "retainedPct": 14.39,
+      "shareBelow5pct": 75.25,
+      "meanWithFees": 36.16,
+      "retainedWithFeesPct": 18.08,
+      "meanFeeIncome": 7.39
+    },
+    "lmsr": {
+      "mean": 21.88,
+      "se": 2.11,
+      "sd": 94.55,
+      "median": 0,
+      "p10": 0,
+      "p90": 41.75,
+      "worstDecileMean": 0,
+      "retainedPct": 10.94,
+      "shareBelow5pct": 84.7,
+      "meanWithFees": 33.17,
+      "retainedWithFeesPct": 16.58,
+      "meanFeeIncome": 11.29
+    }
+  },
+  "theory": {
+    "dynamicExpectedTerminalWealth": 100,
+    "staticPmDiscreteExpected": 23.57,
+    "sdkExpectedDailyLvrAtSeed": 33.33,
+    "simFirstStepDailyLvrRate": 35.82
+  },
+  "buckets": {
+    "dynamicPm": {
+      "<0.1": {
+        "steps": 18542,
+        "meanLossPerDay": 8.43,
+        "fracLossPctPerDay": 48.93,
+        "lvrCoefficient": 0.791
+      },
+      "0.1-0.3": {
+        "steps": 19450,
+        "meanLossPerDay": 38.36,
+        "fracLossPctPerDay": 40.07,
+        "lvrCoefficient": 1.012
+      },
+      "0.3-0.5": {
+        "steps": 31934,
+        "meanLossPerDay": 44.32,
+        "fracLossPctPerDay": 28.55,
+        "lvrCoefficient": 1.03
+      },
+      "0.5-0.7": {
+        "steps": 33497,
+        "meanLossPerDay": 45.07,
+        "fracLossPctPerDay": 29.04,
+        "lvrCoefficient": 1.05
+      },
+      "0.7-0.9": {
+        "steps": 20275,
+        "meanLossPerDay": 38.31,
+        "fracLossPctPerDay": 39.78,
+        "lvrCoefficient": 1.012
+      },
+      ">0.9": {
+        "steps": 18302,
+        "meanLossPerDay": 8.81,
+        "fracLossPctPerDay": 51.37,
+        "lvrCoefficient": 0.809
+      }
+    },
+    "staticPm": {
+      "<0.1": {
+        "steps": 18542,
+        "meanLossPerDay": 19.56,
+        "fracLossPctPerDay": 62.96,
+        "lvrCoefficient": 0.743
+      },
+      "0.1-0.3": {
+        "steps": 19450,
+        "meanLossPerDay": 73.35,
+        "fracLossPctPerDay": 52.37,
+        "lvrCoefficient": 1.009
+      },
+      "0.3-0.5": {
+        "steps": 31934,
+        "meanLossPerDay": 70.42,
+        "fracLossPctPerDay": 36.54,
+        "lvrCoefficient": 1.066
+      },
+      "0.5-0.7": {
+        "steps": 33497,
+        "meanLossPerDay": 71.75,
+        "fracLossPctPerDay": 37.27,
+        "lvrCoefficient": 1.096
+      },
+      "0.7-0.9": {
+        "steps": 20275,
+        "meanLossPerDay": 73.37,
+        "fracLossPctPerDay": 52.18,
+        "lvrCoefficient": 1.026
+      },
+      ">0.9": {
+        "steps": 18302,
+        "meanLossPerDay": 20.83,
+        "fracLossPctPerDay": 66.44,
+        "lvrCoefficient": 0.769
+      }
+    },
+    "cpmm": {
+      "<0.1": {
+        "steps": 18542,
+        "meanLossPerDay": 62.17,
+        "fracLossPctPerDay": 115.66,
+        "lvrCoefficient": 1.317
+      },
+      "0.1-0.3": {
+        "steps": 19450,
+        "meanLossPerDay": 67.18,
+        "fracLossPctPerDay": 42.21,
+        "lvrCoefficient": 0.809
+      },
+      "0.3-0.5": {
+        "steps": 31934,
+        "meanLossPerDay": 47.06,
+        "fracLossPctPerDay": 24.1,
+        "lvrCoefficient": 0.701
+      },
+      "0.5-0.7": {
+        "steps": 33497,
+        "meanLossPerDay": 48.15,
+        "fracLossPctPerDay": 24.67,
+        "lvrCoefficient": 0.723
+      },
+      "0.7-0.9": {
+        "steps": 20275,
+        "meanLossPerDay": 67.29,
+        "fracLossPctPerDay": 42.17,
+        "lvrCoefficient": 0.824
+      },
+      ">0.9": {
+        "steps": 18302,
+        "meanLossPerDay": 65.47,
+        "fracLossPctPerDay": 120.86,
+        "lvrCoefficient": 1.341
+      }
+    },
+    "lmsr": {
+      "<0.1": {
+        "steps": 18542,
+        "meanLossPerDay": 29.19,
+        "fracLossPctPerDay": 85.48,
+        "lvrCoefficient": 1.01
+      },
+      "0.1-0.3": {
+        "steps": 19450,
+        "meanLossPerDay": 74.44,
+        "fracLossPctPerDay": 51.74,
+        "lvrCoefficient": 0.996
+      },
+      "0.3-0.5": {
+        "steps": 31934,
+        "meanLossPerDay": 65.57,
+        "fracLossPctPerDay": 33.93,
+        "lvrCoefficient": 0.989
+      },
+      "0.5-0.7": {
+        "steps": 33497,
+        "meanLossPerDay": 66.88,
+        "fracLossPctPerDay": 34.63,
+        "lvrCoefficient": 1.017
+      },
+      "0.7-0.9": {
+        "steps": 20275,
+        "meanLossPerDay": 74.45,
+        "fracLossPctPerDay": 51.56,
+        "lvrCoefficient": 1.013
+      },
+      ">0.9": {
+        "steps": 18302,
+        "meanLossPerDay": 30.81,
+        "fracLossPctPerDay": 89.46,
+        "lvrCoefficient": 1.037
+      }
+    }
+  },
+  "pairedVsDynamic": {
+    "staticPm": {
+      "meanDiff": 78.85,
+      "se": 1.88,
+      "dynamicWinSharePct": 96.75
+    },
+    "cpmm": {
+      "meanDiff": 70.89,
+      "se": 2.68,
+      "dynamicWinSharePct": 95.65
+    },
+    "lmsr": {
+      "meanDiff": 77.78,
+      "se": 1.97,
+      "dynamicWinSharePct": 96.8
+    }
+  },
+  "sensitivityHorizon": [
+    {
+      "Tdays": 1,
+      "dynamicPmRetainedPct": 51.31,
+      "dynamicPmMean": 102.63,
+      "dynamicPmSe": 2.12,
+      "staticPmRetainedPct": 19.61,
+      "staticPmMean": 39.22,
+      "cpmmRetainedPct": 24.59,
+      "cpmmMean": 49.18,
+      "lmsrRetainedPct": 20.3,
+      "lmsrMean": 40.6
+    },
+    {
+      "Tdays": 3,
+      "dynamicPmRetainedPct": 49.83,
+      "dynamicPmMean": 99.66,
+      "dynamicPmSe": 1.98,
+      "staticPmRetainedPct": 10.41,
+      "staticPmMean": 20.82,
+      "cpmmRetainedPct": 14.39,
+      "cpmmMean": 28.77,
+      "lmsrRetainedPct": 10.94,
+      "lmsrMean": 21.88
+    },
+    {
+      "Tdays": 7,
+      "dynamicPmRetainedPct": 49.83,
+      "dynamicPmMean": 99.66,
+      "dynamicPmSe": 1.98,
+      "staticPmRetainedPct": 8.17,
+      "staticPmMean": 16.33,
+      "cpmmRetainedPct": 10.48,
+      "cpmmMean": 20.97,
+      "lmsrRetainedPct": 8.52,
+      "lmsrMean": 17.04
+    }
+  ],
+  "sensitivityArbFrequency": [
+    {
+      "arbInterval": "6h",
+      "dynamicPmRetainedPct": 51.39,
+      "staticPmRetainedPct": 27.33,
+      "cpmmRetainedPct": 33.8,
+      "lmsrRetainedPct": 28.24
+    },
+    {
+      "arbInterval": "1h",
+      "dynamicPmRetainedPct": 49.83,
+      "staticPmRetainedPct": 10.41,
+      "cpmmRetainedPct": 14.39,
+      "lmsrRetainedPct": 10.94
+    },
+    {
+      "arbInterval": "10min",
+      "dynamicPmRetainedPct": 49.84,
+      "staticPmRetainedPct": 3.56,
+      "cpmmRetainedPct": 4.68,
+      "lmsrRetainedPct": 3.72
+    }
+  ]
+}

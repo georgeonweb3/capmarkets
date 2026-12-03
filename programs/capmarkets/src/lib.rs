@@ -15,15 +15,32 @@ pub const PM_AMM_SWAP_DISCRIMINATOR: [u8; 8] = [248, 198, 158, 145, 225, 117, 13
 ///   [0..8]   discriminator (above)
 ///   [8]      direction: 0 UsdcToYes, 1 UsdcToNo, 2 YesToUsdc, 3 NoToUsdc,
 ///            4 YesToNo, 5 NoToYes (Anchor enum, declaration order)
-///   [9..17]  amount_in, u64 LE (raw 6dp micro units)
-///   [17..25] min_output, u64 LE
+///   [9..17]  amount_in, u64 LE. Units depend on direction: USDC micro
+///            (6dp) for buys (0, 1); raw YES/NO token amount for sells
+///            (2, 3) and flips (4, 5).
+///   [17..25] min_output, u64 LE. The pm-AMM's slippage floor: the swap
+///            fails unless the trader receives at least this much of the
+///            output asset. For sells (2, 3) the output asset is USDC,
+///            so this is a guaranteed USDC floor in micro units.
 pub const SWAP_IX_DATA_LEN: usize = 25;
 
-/// v1 only guards USDC-in buys (direction 0 or 1): the amount spent is
-/// USDC, so it is a loss if the position goes to zero. Selling and
-/// token-to-token swaps are out of v1 scope.
+/// v2 guards all six directions, with per-direction cap accounting:
+///
+///   0, 1 (buys, USDC -> YES/NO): unchanged from v1. The USDC spent is a
+///     loss if the position goes to zero, so it counts against the cap.
+///     Cap check runs before the CPI; spend is recorded after it.
+///   2, 3 (sells, YES/NO -> USDC): always allowed (a sell can only
+///     reduce the USDC at risk). After a successful CPI the day's spend
+///     is credited by `min_output` — see the accounting note on `trade`.
+///   4, 5 (flips, YES <-> NO): allowed, no spend change. No USDC enters
+///     or leaves the trader, so the USDC at risk is unchanged.
+///   >5: not a pm-AMM direction; refused with `UnsupportedDirection`.
 pub const DIR_USDC_TO_YES: u8 = 0;
 pub const DIR_USDC_TO_NO: u8 = 1;
+pub const DIR_YES_TO_USDC: u8 = 2;
+pub const DIR_NO_TO_USDC: u8 = 3;
+pub const DIR_YES_TO_NO: u8 = 4;
+pub const DIR_NO_TO_YES: u8 = 5;
 
 pub const CAP_SEED: &[u8] = b"cap";
 
@@ -55,9 +72,12 @@ pub mod capmarkets {
         Ok(())
     }
 
-    /// Trade through the guard. `amount_in_micro` is the USDC the trader
-    /// spends on this swap (raw 6dp micro units). `swap_ix_data` is the
-    /// pm-AMM swap instruction data from the SDK
+    /// Trade through the guard. `declared_amount` is the swap's
+    /// `amount_in` as declared by the client: USDC micro (6dp) for buys,
+    /// raw YES/NO token amount for sells and flips. (v1 named this arg
+    /// `amount_in_micro`; the wire format is unchanged — one u64 in the
+    /// same position — so existing clients keep working.)
+    /// `swap_ix_data` is the pm-AMM swap instruction data from the SDK
     /// (`client.ix.swap(...)`); the swap's accounts arrive as remaining
     /// accounts, in the IDL order:
     ///   signer, market, collateral_mint, yes_mint, no_mint, vault,
@@ -67,21 +87,50 @@ pub mod capmarkets {
     ///
     /// The guard does NOT trust the client: it parses `swap_ix_data`
     /// itself, checks the discriminator is the pm-AMM swap, checks the
-    /// direction is a USDC-in buy, and checks the amount inside the
-    /// instruction equals the declared `amount_in_micro`. Only then does
-    /// the cap check run, BEFORE the CPI, the same ordering as CapPack's
-    /// cap check before its VRF request. If this trade would breach the
-    /// daily cap the instruction fails with `CapExceeded` and zero funds
-    /// move. Only after the check passes do we invoke the pm-AMM swap,
-    /// then record the spend.
+    /// direction byte is a real pm-AMM direction (0-5), and checks the
+    /// amount inside the instruction equals `declared_amount`. A client
+    /// that lies about the amount cannot bypass the cap this way, on
+    /// any direction.
+    ///
+    /// Cap accounting (v2 — realized sells net against the day's spend):
+    ///
+    ///   Buys (0, 1): the cap check runs BEFORE the CPI, the same
+    ///     ordering as v1. If the buy would breach the daily cap the
+    ///     instruction fails with `CapExceeded` and zero funds move.
+    ///     Only after the swap succeeds is the spend recorded.
+    ///   Sells (2, 3): no cap check — a sell only reduces the USDC at
+    ///     risk, so it passes even when the trader is at the cap. After
+    ///     a successful CPI, `spent_today` is credited by the swap's
+    ///     `min_output` (bytes [17..25]), saturating at zero.
+    ///   Flips (4, 5): no cap check, no spend change. No USDC leg, so
+    ///     the USDC at risk does not move.
+    ///   Every successful trade increments `trades`.
+    ///
+    /// Why the sell credit is `min_output` and not the actual proceeds:
+    /// the pm-AMM enforces `min_output` as a floor — the swap fails
+    /// unless the trader receives at least that much USDC — so after a
+    /// successful CPI the trader's actual proceeds are >= the credit.
+    /// Crediting only the floor is conservative: `spent_today` after a
+    /// sell is >= the trader's true net spend, so the cap binds
+    /// earlier than true realized loss, never later. The guard can
+    /// never undercount risk this way. The cost of the conservatism is
+    /// that a client setting `min_output = 0` earns no credit; setting
+    /// an honest floor (the SDK estimator with a small buffer) earns
+    /// nearly the full proceeds. Measuring the actual balance delta
+    /// across the CPI would credit exactly, and is the v3 refinement.
+    ///
+    /// Day rollover runs before any direction-specific accounting: the
+    /// first trade of a new UTC day (buy, sell, or flip) resets
+    /// `spent_today` to zero, so a sell on a fresh day credits against
+    /// zero and stays zero (saturating), exactly as a buy on a fresh
+    /// day starts from zero.
     pub fn trade(
         ctx: Context<Trade>,
-        amount_in_micro: u64,
+        declared_amount: u64,
         swap_ix_data: Vec<u8>,
     ) -> Result<()> {
         // 1. Verify the swap instruction data is really a pm-AMM swap
-        //    for exactly the declared amount. A client that lies about
-        //    the amount cannot bypass the cap this way.
+        //    for exactly the declared amount.
         require!(
             swap_ix_data.len() == SWAP_IX_DATA_LEN,
             CapMarketsError::InvalidSwapData
@@ -91,8 +140,11 @@ pub mod capmarkets {
             CapMarketsError::InvalidSwapData
         );
         let direction = swap_ix_data[8];
+        let is_buy = direction == DIR_USDC_TO_YES || direction == DIR_USDC_TO_NO;
+        let is_sell = direction == DIR_YES_TO_USDC || direction == DIR_NO_TO_USDC;
+        let is_flip = direction == DIR_YES_TO_NO || direction == DIR_NO_TO_YES;
         require!(
-            direction == DIR_USDC_TO_YES || direction == DIR_USDC_TO_NO,
+            is_buy || is_sell || is_flip,
             CapMarketsError::UnsupportedDirection
         );
         let ix_amount_in = u64::from_le_bytes(
@@ -101,29 +153,44 @@ pub mod capmarkets {
                 .map_err(|_| CapMarketsError::InvalidSwapData)?,
         );
         require!(
-            ix_amount_in == amount_in_micro,
+            ix_amount_in == declared_amount,
             CapMarketsError::AmountMismatch
+        );
+        // The slippage floor. Only used for sells, where it is a
+        // guaranteed USDC amount; parsed here so the credit below
+        // reads the same verified bytes the pm-AMM will enforce.
+        let min_output = u64::from_le_bytes(
+            swap_ix_data[17..25]
+                .try_into()
+                .map_err(|_| CapMarketsError::InvalidSwapData)?,
         );
 
         let cap = &mut ctx.accounts.trader_cap;
 
-        // Day rollover: a new UTC day resets the spend counter.
+        // Day rollover: a new UTC day resets the spend counter. Runs
+        // before any direction handling below.
         let day = Clock::get()?.unix_timestamp / 86_400;
         if cap.day != day {
             cap.day = day;
             cap.spent_today_usdc = 0;
         }
 
-        require!(
-            cap.spent_today_usdc
-                .saturating_add(amount_in_micro)
-                <= cap.daily_cap_usdc,
-            CapMarketsError::CapExceeded
-        );
+        // 2. Cap check, buys only, BEFORE the CPI. Sells and flips
+        //    cannot increase the USDC at risk, so they always pass.
+        if is_buy {
+            require!(
+                cap.spent_today_usdc
+                    .saturating_add(declared_amount)
+                    <= cap.daily_cap_usdc,
+                CapMarketsError::CapExceeded
+            );
+        }
 
-        // CPI into the pm-AMM swap. The trader signed the outer
-        // instruction, so their signer privilege propagates through the
-        // CPI; no PDA signature is needed on the pm-AMM side.
+        // 3. CPI into the pm-AMM swap. The trader signed the outer
+        //    instruction, so their signer privilege propagates through
+        //    the CPI; no PDA signature is needed on the pm-AMM side.
+        //    If the pm-AMM refuses (e.g. slippage), the whole
+        //    instruction fails and no accounting below is recorded.
         let ix = Instruction {
             program_id: PM_AMM_PROGRAM_ID,
             accounts: ctx
@@ -139,10 +206,18 @@ pub mod capmarkets {
         };
         invoke(&ix, ctx.remaining_accounts)?;
 
-        cap.spent_today_usdc = cap.spent_today_usdc.saturating_add(amount_in_micro);
+        // 4. Record the trade. Buys add their USDC spend; sells credit
+        //    the guaranteed floor back (conservative: actual proceeds
+        //    >= min_output, see the doc comment); flips move no USDC.
+        if is_buy {
+            cap.spent_today_usdc = cap.spent_today_usdc.saturating_add(declared_amount);
+        } else if is_sell {
+            cap.spent_today_usdc = cap.spent_today_usdc.saturating_sub(min_output);
+        }
         cap.trades = cap.trades.saturating_add(1);
         msg!(
-            "Trade through guard: spent_today {} / cap {} micro-USDC (trade #{})",
+            "Trade through guard: dir {} spent_today {} / cap {} micro-USDC (trade #{})",
+            direction,
             cap.spent_today_usdc,
             cap.daily_cap_usdc,
             cap.trades
@@ -194,7 +269,7 @@ pub enum CapMarketsError {
     CapExceeded,
     #[msg("Swap instruction data is not a valid pm-AMM swap for this trade.")]
     InvalidSwapData,
-    #[msg("Only USDC-in buys (UsdcToYes / UsdcToNo) are guarded in v1.")]
+    #[msg("Direction byte is not a pm-AMM swap direction (0-5).")]
     UnsupportedDirection,
     #[msg("Declared amount does not match the amount inside the swap instruction.")]
     AmountMismatch,

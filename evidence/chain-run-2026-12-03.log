@@ -1,0 +1,347 @@
+chain-run start 2026-12-03T11:50:25Z
+egress up at probe 88 2026-12-03T12:48:49Z
+== node app/traction.cjs ==
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+{
+  "when": "2026-12-03T12:52:11.467Z",
+  "cluster": "devnet",
+  "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
+  "totals": {
+    "traders": 4,
+    "guardedTrades": 18,
+    "buys": 18,
+    "sells": 0,
+    "tokenSwaps": 0,
+    "refusals": 26,
+    "guardedVolumeMicro": 70500000,
+    "guardedVolumeUsdc": 70.5,
+    "pmAmmFeesUsdc": 1.41,
+    "volumeNote": "USDC-leg volume: buys at amount_in, sells at min_output floor (actual proceeds >= floor), token swaps excluded (fee-free). Fees = 2% of USDC legs, a floor estimate."
+  },
+  "perMarket": [
+    {
+      "name": "Will BTC close above $100,000 on Dec 4?",
+      "marketPda": "GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC",
+      "transactions": 5,
+      "guardedTrades": 3,
+      "refusals": 0,
+      "guardedVolumeMicro": 9000000,
+      "traders": 1
+    },
+    {
+      "name": "Will SOL close above $200 on Dec 5?",
+      "marketPda": "HzbWNWr3388Ji3HPgMfB5HrhtbDHQvSvzZC6NCv5vpVx",
+      "transactions": 8,
+      "guardedTrades": 6,
+      "refusals": 15,
+      "guardedVolumeMicro": 31000000,
+      "traders": 2
+    },
+    {
+      "name": "Will ETH close above $4,000 on Dec 5?",
+      "marketPda": "5x43G2qcnh7AW5Lg1LdgQKqRwK9uYCPExvMm4uDz47uu",
+      "transactions": 5,
+      "guardedTrades": 3,
+      "refusals": 0,
+      "guardedVolumeMicro": 7500000,
+      "traders": 1
+    },
+    {
+      "name": "Will CapMarkets submit before the Dec 5 deadline?",
+      "marketPda": "FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1",
+      "transactions": 4,
+      "guardedTrades": 3,
+      "refusals": 0,
+      "guardedVolumeMicro": 12000000,
+      "traders": 1
+    }
+  ]
+}
+evidence: /home/hatch/workspace/scratch/solana-capmarkets/evidence/traction-2026-12-03.json
+exit 0
+== node app/create-markets-2.cjs ==
+createMarket "Will BTC close above $100,000 on Dec 7?" duration 385544s seed 200 @ 5000bps...
+  -> 4vNqtGhpV4ftZrZvuCe2gXdWrad6xRnVJjn9MV7xaMVm sig: 4UfeqFQJBMQo75uWrfD217WYT6n7WwmatgmSvMWMV7pFsuHtFa7pD33RuMgAuWQ9uAoZpvZWzyFoqNKDjLTt63NB
+createMarket "Will SOL close above $200 on Dec 7?" duration 371204s seed 200 @ 5000bps...
+  -> HVXquGE69eSfYP5WDeje3NKWzcXHgLe31miMthWnCpoB sig: 5MryKVzg3Vm4YL1bazPJcvKH32ddPcWSyxo7qemE945dWo2cQzzz73J6LrrRxHnJy25LUiVP31cgv7xArZNE2GnT
+createMarket "Will ETH close above $4,000 on Dec 7?" duration 371204s seed 200 @ 5000bps...
+CREATE-MARKETS-2 FAILED: SendTransactionError: Simulation failed. 
+Message: Transaction simulation failed: Error processing Instruction 2: custom program error: 0x1. 
+Logs: 
+[
+  "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+  "Program log: Instruction: DepositLiquidity",
+  "Program 11111111111111111111111111111111 invoke [2]",
+  "Program 11111111111111111111111111111111 success",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+  "Program log: Error: insufficient funds",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 821954 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1",
+  "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 470318 of 1292091 compute units",
+  "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1"
+]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8405:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Connection.sendRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8370:20)
+    at async sendAndConfirmRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@anchor-lang/core/dist/cjs/provider.js:276:31)
+    at async AnchorProvider.sendAndConfirm (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@anchor-lang/core/dist/cjs/provider.js:100:20)
+    at async Object.createMarket (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@pm-amm/sdk/dist/index.cjs:6570:25)
+    at async main (/home/hatch/workspace/scratch/solana-capmarkets/app/create-markets-2.cjs:32:21) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: Error processing Instruction 2: custom program error: 0x1',
+  transactionLogs: [
+    'Program ComputeBudget111111111111111111111111111111 invoke [1]',
+    'Program ComputeBudget111111111111111111111111111111 success',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]',
+    'Program log: Instruction: InitializeMarket',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 202 of 1384353 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 202 of 1377693 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 1369344 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success',
+    'Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s invoke [2]',
+    'Program log: IX: Create Metadata Accounts v3',
+    'Program 11111111111111111111111111111111 invoke [3]',
+    'Program 11111111111111111111111111111111 success',
+    'Program log: Allocate space for the account',
+    'Program 11111111111111111111111111111111 invoke [3]',
+    'Program 11111111111111111111111111111111 success',
+    'Program log: Assign the account to the owning program',
+    'Program 11111111111111111111111111111111 invoke [3]',
+    'Program 11111111111111111111111111111111 success',
+    'Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s consumed 34024 of 1364877 compute units',
+    'Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s success',
+    'Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s invoke [2]',
+    'Program log: IX: Create Metadata Accounts v3',
+    'Program 11111111111111111111111111111111 invoke [3]',
+    'Program 11111111111111111111111111111111 success',
+    'Program log: Allocate space for the account',
+    'Program 11111111111111111111111111111111 invoke [3]',
+    'Program 11111111111111111111111111111111 success',
+    'Program log: Assign the account to the owning program',
+    'Program 11111111111111111111111111111111 invoke [3]',
+    'Program 11111111111111111111111111111111 success',
+    'Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s consumed 33957 of 1327906 compute units',
+    'Program metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s success',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 107759 of 1399850 compute units',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y success',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]',
+    'Program log: Instruction: DepositLiquidity',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program log: Error: insufficient funds',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 821954 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 470318 of 1292091 compute units',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1'
+  ]
+}
+exit 1
+== node app/arena.cjs setup ==
+momentum 9cU9XRF8mwDjNJn4CB1hmXRAPNRV1LsHMHJJJGjBq1nn
+ARENA FAILED: SendTransactionError: Simulation failed. 
+Message: Transaction simulation failed: Error processing Instruction 2: custom program error: 0x1. 
+Logs: 
+[
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 389909 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13478 of 402850 compute units",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+  "Program log: Error: insufficient funds",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 389372 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1"
+]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8405:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Connection.sendRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8370:20)
+    at async Connection.sendTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8361:12)
+    at async send (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:49:17)
+    at async Object.fundFromSpike (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:248:13)
+    at async Object.setup (/home/hatch/workspace/scratch/solana-capmarkets/app/arena.cjs:48:53) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: Error processing Instruction 2: custom program error: 0x1',
+  transactionLogs: [
+    'Program 11111111111111111111111111111111 invoke [1]',
+    'Program 11111111111111111111111111111111 success',
+    'Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]',
+    'Program log: Create',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 179 of 397460 compute units',
+    'Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program log: Initialize the associated token account',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 37 of 392371 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 233 of 389909 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success',
+    'Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13478 of 402850 compute units',
+    'Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]',
+    'Program log: Error: insufficient funds',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 389372 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1'
+  ]
+}
+exit 1
+createVault: Will SOL close above $220 on Dec 7?
+  vault JCRpSYnY3t8ywJFzH3SfUS6WnN6pVQwQDxSewVFSTXDG sig f24si1AWHJL3Rorp4NTRcCURmq8dgeAjF9ZqYWF9V5i3jL3a2oEqzMJtGAnL9YFhvDSjFeFCrTd6kbfm1MHDwTo
+VAULT FAILED: SendTransactionError: Simulation failed. 
+Message: Transaction simulation failed: Error processing Instruction 1: custom program error: 0x1. 
+Logs: 
+[
+  "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+  "Program log: Instruction: VaultCommit",
+  "Program 11111111111111111111111111111111 invoke [2]",
+  "Program 11111111111111111111111111111111 success",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+  "Program log: Error: insufficient funds",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 378691 compute units",
+  "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1",
+  "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 21340 of 399850 compute units",
+  "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1"
+]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8405:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Connection.sendRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8370:20)
+    at async sendAndConfirmRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@anchor-lang/core/dist/cjs/provider.js:276:31)
+    at async AnchorProvider.sendAndConfirm (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@anchor-lang/core/dist/cjs/provider.js:100:20)
+    at async main (/home/hatch/workspace/scratch/solana-capmarkets/app/vault-market.cjs:55:17) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: Error processing Instruction 1: custom program error: 0x1',
+  transactionLogs: [
+    'Program ComputeBudget111111111111111111111111111111 invoke [1]',
+    'Program ComputeBudget111111111111111111111111111111 success',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]',
+    'Program log: Instruction: VaultCommit',
+    'Program 11111111111111111111111111111111 invoke [2]',
+    'Program 11111111111111111111111111111111 success',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]',
+    'Program log: Error: insufficient funds',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 181 of 378691 compute units',
+    'Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 21340 of 399850 compute units',
+    'Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1'
+  ]
+}
+vault FAILED
+== node app/arena.cjs round ==
+Will BTC close above $100,000 on Dec 4? price 0.4588
+Will SOL close above $200 on Dec 5? price 0.4923
+Will ETH close above $4,000 on Dec 5? price 0.4383
+Will CapMarkets submit before the Dec 5 deadline? price 0.5400
+Will BTC close above $100,000 on Dec 7? price 0.5000
+Will SOL close above $200 on Dec 7? price 0.5000
+  tx 3cmVJQbk not landed, resending (attempt 2)
+  tx 2GPyd4Ym not landed, resending (attempt 3)
+  tx 48nDMWgb not landed, resending (attempt 4)
+ARENA FAILED: Error: send failed after 3 attempts
+    at send (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:61:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Object.guardedTrade (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:237:13)
+    at async doTrade (/home/hatch/workspace/scratch/solana-capmarkets/app/arena.cjs:66:15)
+    at async agentRound (/home/hatch/workspace/scratch/solana-capmarkets/app/arena.cjs:76:26)
+    at async Object.round (/home/hatch/workspace/scratch/solana-capmarkets/app/arena.cjs:129:40)
+exit 1
+== node app/traction.cjs ==
+{
+  "when": "2026-12-03T13:26:59.305Z",
+  "cluster": "devnet",
+  "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
+  "totals": {
+    "traders": 4,
+    "guardedTrades": 18,
+    "buys": 18,
+    "sells": 0,
+    "tokenSwaps": 0,
+    "refusals": 26,
+    "guardedVolumeMicro": 70500000,
+    "guardedVolumeUsdc": 70.5,
+    "pmAmmFeesUsdc": 1.41,
+    "volumeNote": "USDC-leg volume: buys at amount_in, sells at min_output floor (actual proceeds >= floor), token swaps excluded (fee-free). Fees = 2% of USDC legs, a floor estimate."
+  },
+  "perMarket": [
+    {
+      "name": "Will BTC close above $100,000 on Dec 4?",
+      "marketPda": "GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC",
+      "transactions": 5,
+      "guardedTrades": 3,
+      "refusals": 0,
+      "guardedVolumeMicro": 9000000,
+      "traders": 1
+    },
+    {
+      "name": "Will SOL close above $200 on Dec 5?",
+      "marketPda": "HzbWNWr3388Ji3HPgMfB5HrhtbDHQvSvzZC6NCv5vpVx",
+      "transactions": 8,
+      "guardedTrades": 6,
+      "refusals": 15,
+      "guardedVolumeMicro": 31000000,
+      "traders": 2
+    },
+    {
+      "name": "Will ETH close above $4,000 on Dec 5?",
+      "marketPda": "5x43G2qcnh7AW5Lg1LdgQKqRwK9uYCPExvMm4uDz47uu",
+      "transactions": 5,
+      "guardedTrades": 3,
+      "refusals": 0,
+      "guardedVolumeMicro": 7500000,
+      "traders": 1
+    },
+    {
+      "name": "Will CapMarkets submit before the Dec 5 deadline?",
+      "marketPda": "FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1",
+      "transactions": 4,
+      "guardedTrades": 3,
+      "refusals": 0,
+      "guardedVolumeMicro": 12000000,
+      "traders": 1
+    },
+    {
+      "name": "Will BTC close above $100,000 on Dec 7?",
+      "marketPda": "4vNqtGhpV4ftZrZvuCe2gXdWrad6xRnVJjn9MV7xaMVm",
+      "transactions": 1,
+      "guardedTrades": 0,
+      "refusals": 0,
+      "guardedVolumeMicro": 0,
+      "traders": 0
+    },
+    {
+      "name": "Will SOL close above $200 on Dec 7?",
+      "marketPda": "HVXquGE69eSfYP5WDeje3NKWzcXHgLe31miMthWnCpoB",
+      "transactions": 1,
+      "guardedTrades": 0,
+      "refusals": 0,
+      "guardedVolumeMicro": 0,
+      "traders": 0
+    }
+  ]
+}
+evidence: /home/hatch/workspace/scratch/solana-capmarkets/evidence/traction-2026-12-03.json
+exit 0

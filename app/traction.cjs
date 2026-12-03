@@ -30,6 +30,7 @@ async function main() {
   const perMarket = [];
   const allTraders = new Set();
   let totalVolumeMicro = 0, totalGuardedTrades = 0, totalRefusals = 0;
+  let totalBuys = 0, totalSells = 0, totalTokenSwaps = 0;
 
   // Guard-wide: parse every guard trade instruction.
   const guardSigs = await connection.getSignaturesForAddress(GUARD_ID, { limit: 500 });
@@ -42,12 +43,19 @@ async function main() {
     for (const ix of tx.transaction.message.compiledInstructions) {
       if (!keys[ix.programIdIndex].equals(GUARD_ID)) continue;
       const data = Buffer.from(ix.data);
-      if (data.length < 20) continue; // init_cap has no swap payload
+      if (data.length < 45) continue; // init_cap has no swap payload
       const amount = Number(data.readBigUInt64LE(8));
+      // Embedded pm-AMM swap: [20..28] disc, [28] direction, [29..37] amount_in, [37..45] min_output.
+      // USDC-leg volume (the leg the 2% pm-AMM fee applies to):
+      // buys (0,1): amount_in USDC. sells (2,3): min_output USDC floor (actual >= floor).
+      // token swaps (4,5): no USDC leg, fee-free.
+      const direction = data[28];
+      const minOutput = Number(data.readBigUInt64LE(37));
+      const usdcLeg = direction <= 1 ? amount : direction <= 3 ? minOutput : 0;
       // market = remaining account index 1 of the swap (signer, market, ...)
       const marketKey = keys[ix.accountKeyIndexes[3]]; // [trader, capPda, signer, market, ...]
-      guardTrades.push({ sig: s.signature, payer, amount, market: marketKey ? marketKey.toBase58() : null, ok: !s.err });
-      if (!s.err) { totalVolumeMicro += amount; totalGuardedTrades++; allTraders.add(payer); }
+      guardTrades.push({ sig: s.signature, payer, amount, direction, usdcLeg, market: marketKey ? marketKey.toBase58() : null, ok: !s.err });
+      if (!s.err) { totalVolumeMicro += usdcLeg; totalGuardedTrades++; allTraders.add(payer); if (direction <= 1) totalBuys++; else if (direction <= 3) totalSells++; else totalTokenSwaps++; }
       else totalRefusals++;
     }
   }
@@ -62,7 +70,7 @@ async function main() {
       transactions: ok.length,
       guardedTrades: mine.filter((t) => t.ok).length,
       refusals: mine.filter((t) => !t.ok).length,
-      guardedVolumeMicro: mine.filter((t) => t.ok).reduce((a, t) => a + t.amount, 0),
+      guardedVolumeMicro: mine.filter((t) => t.ok).reduce((a, t) => a + t.usdcLeg, 0),
       traders: [...new Set(mine.filter((t) => t.ok).map((t) => t.payer))].length,
     });
   }
@@ -74,10 +82,14 @@ async function main() {
     totals: {
       traders: allTraders.size,
       guardedTrades: totalGuardedTrades,
+      buys: totalBuys,
+      sells: totalSells,
+      tokenSwaps: totalTokenSwaps,
       refusals: totalRefusals,
       guardedVolumeMicro: totalVolumeMicro,
       guardedVolumeUsdc: totalVolumeMicro / 1e6,
       pmAmmFeesUsdc: (totalVolumeMicro / 1e6) * 0.02,
+      volumeNote: "USDC-leg volume: buys at amount_in, sells at min_output floor (actual proceeds >= floor), token swaps excluded (fee-free). Fees = 2% of USDC legs, a floor estimate.",
     },
     perMarket,
   };

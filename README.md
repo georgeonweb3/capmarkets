@@ -34,6 +34,13 @@ CapMarkets markets are short (hours to days, resolving inside the build week) an
 
 One integration detail worth naming, because it cost us an hour: `invoke()` needs the CPI target program account present in the account list. When the trader is the market creator, the swap's optional `creator_usdc` account already carries the pm-AMM program ID, so the CPI works. When the trader is not the creator, the client must add the program account explicitly or the CPI fails with `MissingAccount`. Both our CLI and the frontend do this; the test suite covers the non-creator path (test 2 failed on exactly this before the fix, then passed).
 
+**Measured, not asserted** (`node app/lvr-sim.cjs`, seed 20261203; full appendix: [docs/WHY-PM-AMM.md](docs/WHY-PM-AMM.md)):
+A 3-day, 50%-seeded market with 200 USDC of LP value and hourly arbitrage leaves the dynamic pm-AMM LP **99.66 USDC (49.83%)**, matching the paper's W0/2 = 100 (z = 0.17).
+The same paths leave a constant-product LP 28.77 (14.39%), a static pm-AMM LP 20.82 (10.41%), and an LMSR market maker 21.88 (10.94%), with median terminal wealth of 0 to 0.01 USDC.
+The dynamic pm-AMM ends richer than the constant-product pool on 95.65% of paths (+70.89 ±2.68 USDC), and its worst decile still averages 18.70 USDC against the CPMM's 0.01.
+Its LVR coefficient stays at 1.012 to 1.050 across prices 0.1 to 0.9, while the CPMM's rises from 0.701 near 50% to 1.341 above 0.9, bleeding 116% to 121% of remaining pool value per day in the tails.
+At 10-minute arbitrage the CPMM retains 4.68% and the dynamic pm-AMM 49.84%: static pools only survive when arbitrage is slow, and Solana arbitrage is not slow.
+
 ## Live markets (devnet)
 
 | Market | PDA | Resolves |

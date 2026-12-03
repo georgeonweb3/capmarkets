@@ -40,6 +40,30 @@
       "marketPda": "FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1",
       "createSig": "2hNcN1kEnQB6iPwroauari8TDd5DLQEVzq21qNJAQp3g9E3YgAHJGGYZS3v7d83HgKgAMHDpszsiipLAJfh4K1Tj",
       "creator": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV"
+    },
+    {
+      "name": "Will BTC close above $100,000 on Dec 7?",
+      "endUtc": "2026-12-07T23:59:00Z",
+      "seedUsdc": 200,
+      "initialPriceBps": 5000,
+      "source": "CoinGecko BTC/USD daily close Dec 7 UTC",
+      "kind": "binary",
+      "marketId": "125689520001383",
+      "marketPda": "4vNqtGhpV4ftZrZvuCe2gXdWrad6xRnVJjn9MV7xaMVm",
+      "createSig": "4UfeqFQJBMQo75uWrfD217WYT6n7WwmatgmSvMWMV7pFsuHtFa7pD33RuMgAuWQ9uAoZpvZWzyFoqNKDjLTt63NB",
+      "creator": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV"
+    },
+    {
+      "name": "Will SOL close above $200 on Dec 7?",
+      "endUtc": "2026-12-07T20:00:00Z",
+      "seedUsdc": 200,
+      "initialPriceBps": 5000,
+      "source": "CoinGecko SOL/USD price at Dec 7 20:00 UTC",
+      "kind": "binary",
+      "marketId": "210905852169037",
+      "marketPda": "HVXquGE69eSfYP5WDeje3NKWzcXHgLe31miMthWnCpoB",
+      "createSig": "5MryKVzg3Vm4YL1bazPJcvKH32ddPcWSyxo7qemE945dWo2cQzzz73J6LrrRxHnJy25LUiVP31cgv7xArZNE2GnT",
+      "creator": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV"
     }
   ]
 }

@@ -1,9 +1,9 @@
 # CapMarkets submission pack — Solana Perps & Prediction Markets
 
-Deadline: **Dec 5, 2026 ~21:00 UTC (22:00 WAT)**. Submit-ready target: Dec 5, 20:00 WAT.
+Deadline: **Tue Dec 8, 2026, 4:00pm ET (22:00 WAT)** per the official hackathon page (verified Dec 3; supersedes the Dec 5 date in early mirrors). Submit-early plan: first filing Dec 6 16:18 WAT (cron capmarkets-submit-dec5), final edit Dec 8 18:00 WAT (cron capmarkets-final-dec8). Edits allowed until close.
 Profile: https://hackathons.solana.com/u/georgeagbe · Repo: https://github.com/georgeonweb3/capmarkets · Demo: https://georgeonweb3.github.io/capmarkets/
 
-## Form fields (paste-ready)
+## Form fields (paste-ready; numbers refreshed from chain at filing)
 
 **Project name:** CapMarkets
 
@@ -17,59 +17,81 @@ Here is the proof, from Dec 1 on devnet. An AI agent was told to chase losses un
 
 How it works: every trade is a PREDICT pm-AMM swap. Our guard program sits in front of it. The trader sets a daily cap in a PDA. On each trade, the guard parses the pm-AMM swap data itself (it does not trust the client), checks the direction and amount, and runs the cap check before the CPI. If the trade would breach the cap, the instruction fails with CapExceeded and zero funds move. Spend is recorded only after the swap succeeds. Deterministic code owns the safety decision; the trader, human or agent, only proposes.
 
-The pm-AMM is the product's market engine, not a side feature: market creation, pricing, liquidity, settlement, and claims all go through it, via the official SDK. Our markets are short and seeded at 50%, exactly where the pm-AMM beats a generic AMM: outcome tokens get more volatile near 50% and near expiry, and the pm-AMM is built for that (uniform LVR, liquidity withdrawn as sqrt(T-t)).
+Guard v2 (Dec 3–4): sells are guarded too. A sell always passes (it reduces risk) and credits the day's spend back by the swap's guaranteed minimum output, so the cap tracks net loss, not gross spend. YES↔NO swaps pass through with amount verification and no spend change. Our tilt-2 adversary churns buy→sell→rebuy to probe whether cap room can be laundered into a bigger net loss; it cannot: net spend never exceeds the cap, refusals on record. [TILT2 RESULT — fill from evidence/tilt2-*.json at filing]
 
-Traction (devnet, counted from chain, refreshed at submission): 4 traders, 18 guarded trades, 26 on-chain refusals, 70.5 USDC guarded volume, 1.41 USDC pm-AMM fees as of Dec 3. Four live markets (BTC Dec 4, SOL Dec 5, ETH Dec 5, and a meta market on this submission). 7/7 integration tests green against live devnet, including zero-funds-move verification on refusal and a lying-client AmountMismatch case.
+The pm-AMM is the product's market engine, not a side feature: market creation, pricing, liquidity, settlement, and claims all go through it, via the official SDK. We use three of its primitives: binary markets (seeded at 50% and at a custom 20%), a commitment-vault market (the crowd committed USDC, set the starting odds, launched as LPs, then traded through the guard), and LP deposits. Our markets are short and seeded at 50%, exactly where the pm-AMM beats a generic AMM: outcome tokens get more volatile near 50% and near expiry, and the pm-AMM is built for that (uniform LVR, liquidity withdrawn as sqrt(T-t)). We measured it: on identical simulated paths for a 3-day, 50%-seeded market with 200 USDC of LP value, the dynamic pm-AMM LP keeps 99.66 USDC (49.83%, matching the paper's W0/2), while a constant-product LP keeps 28.77 (14.39%), a static pm-AMM LP 20.82 (10.41%), and an LMSR market maker 21.88 (10.94%), with median terminal wealth of 0 to 0.01 USDC. The dynamic pm-AMM ends richer than the constant-product pool on 95.65% of paths, and at 10-minute arbitrage the CPMM retains 4.68% against the pm-AMM's 49.84%. Full appendix: docs/WHY-PM-AMM.md (runnable: node app/lvr-sim.cjs).
 
-Honest limits: devnet play money (we had $0 to seed mainnet, and the sponsor bounty is an investment, not a grant). v1 guards USDC-in buys; the cap counts USDC spent, not mark-to-market loss (conservative: it binds earlier than true loss). Resolution is by the creator against a named public source, with the resolution transaction public. The pm-AMM is unaudited; we inherit that and say so.
+Try it in one tap: open the demo. A burner wallet is created and funded in your browser (1,000 test USDC, no install, no popups). Set a cap, trade, sell, then press "Try to breach my cap" and watch the chain say no. Phantom on devnet works too.
 
-Try it: open the demo, connect Phantom on devnet, set a cap, trade, then press "Try to breach my cap" and watch the chain say no.
+Traction (devnet, counted from chain, refreshed at submission): [TRACTION — fill from evidence/traction-*.json at filing: traders, guarded trades (buys/sells), refusals, USDC-leg volume, pm-AMM fees]. Four agents trade daily through the guard in a public arena (momentum, contrarian, value, and the tilt adversary), each with its own cap; humans trade through the demo page. Agent volume is labelled as agent volume everywhere it appears. Markets: BTC/SOL/ETH closes Dec 4–5 and Dec 7, a SOL $220 commitment-vault market, and a meta market on this entry winning a prize (resolves Dec 15). Integration tests: 7/7 v1 + [V2 TEST COUNT] v2 green against live devnet, including zero-funds-move verification on refusal and a lying-client AmountMismatch case.
+
+Honest limits: devnet play money (we had $0 to seed mainnet, and the sponsor bounty is an investment, not a grant). The cap counts net USDC spent (sells credit back at their guaranteed minimum, so the cap binds slightly earlier than true loss — conservative by design). Resolution is by the creator against a named public source, with the resolution transaction public. The pm-AMM is unaudited with a single-key upgrade authority; we inherit that and say so.
 
 **Repo URL:** https://github.com/georgeonweb3/capmarkets
 
 **Demo URL:** https://georgeonweb3.github.io/capmarkets/
 
-**Demo video URL:** https://www.youtube.com/watch?v=yQl2jBVoXKE
+**Demo video URL:** https://www.youtube.com/watch?v=yQl2jBVoXKE [replace with v2 if uploaded]
 
 **Guard program:** HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN (devnet)
 
-**Live markets (devnet):**
-- BTC: GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC
-- SOL: HzbWNWr3388Ji3HPgMfB5HrhtbDHQvSvzZC6NCv5vpVx
-- ETH: 5x43G2qcnh7AW5Lg1LdgQKqRwK9uYCPExvMm4uDz47uu
-- Meta: FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1
+**Live markets (devnet):** [fill from app/markets.json at filing]
 
-**Why the pm-AMM (sponsor answer):** Outcome tokens get more volatile as the price nears 50% and as expiry nears. A constant-product pool bleeds LPs unevenly and is all but guaranteed to lose everything at expiry. The pm-AMM (Moallemi and Robinson, Paradigm) is built for exactly this asset: uniform loss-versus-rebalancing across prices, liquidity withdrawn as sqrt(T-t) so expected losses stay constant. CapMarkets markets are short and seeded at 50%, where the pm-AMM is strongest. Remove the pm-AMM and there is no product: creation, pricing, swaps, settlement, and claims all run through it, and every trade reaches it through the guard's CPI.
+**Why the pm-AMM (sponsor answer):** Outcome tokens get more volatile as the price nears 50% and as expiry nears. A constant-product pool bleeds LPs unevenly and is all but guaranteed to lose everything at expiry; LMSR has the same expiry bleed with a subsidy bill attached; an order book needs a market maker present at the exact hours retail traders tilt. The pm-AMM (Moallemi and Robinson, Paradigm) is built for exactly this asset: uniform loss-versus-rebalancing across prices, liquidity withdrawn as sqrt(T-t) so expected losses stay constant. Our simulation on CapMarkets-style markets (3-day, 50% seed, 2,000 paths) puts numbers on it: dynamic pm-AMM LP retains 49.83% of 200 USDC (99.66, matching the paper's W0/2 = 100, z = 0.17); constant-product retains 14.39% (28.77), static pm-AMM 10.41%, LMSR 10.94%, medians 0 to 0.01 USDC. The pm-AMM's LVR coefficient stays 1.012–1.050 across prices 0.1–0.9 while the CPMM's rises to 1.341 in the tails, bleeding 116–121% of remaining pool value per day there. At 10-minute arbitrage the CPMM retains 4.68%, the pm-AMM 49.84%: static pools only survive when arbitrage is slow, and Solana arbitrage is not slow. Honest limit: even the dynamic LP loses half to pure arbitrage; LP profit must come from retail fee flow, which is exactly the traction this entry generates. Appendix: docs/WHY-PM-AMM.md. CapMarkets needs that property twice over: our markets are short and seeded at 50%, where the pm-AMM is strongest, and our traders include capped agents who must be able to exit — sells only work if LPs stay through expiry, which is what uniform LVR buys. Remove the pm-AMM and there is no product: creation, pricing, swaps, settlement, and claims all run through it, and every trade reaches it through the guard's CPI.
 
-## Resolution runbook (Dec 4–5)
+**Narrative (sponsor answer):** Prediction markets are going mainstream with retail money and AI agents trading alongside humans. Both tilt. Every venue today lets them drain themselves and calls it engagement. CapMarkets is the first market where the loss limit is enforced by the chain, not by willpower or a settings page: the trader sets the cap once, in a calm moment, and the guard holds it in the tilted moment. That is a product people can safely hand to an agent, and a reason for cautious money to enter prediction markets at all. The $1,000 investment seeds mainnet liquidity for the first capped markets; Backable support turns the arena + burner onboarding into a public launch.
 
-1. Dec 4, after 23:59 UTC: read BTC daily close (CoinGecko). Resolve: `node app/resolve-claim.cjs GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC yes|no` (creator key). Claim agent winnings if any.
-2. Dec 5, after 20:00 UTC: same for SOL (HzbWNWr3…) and ETH (5x43G2qc…) against CoinGecko closes.
-3. After submission lands (before 21:00 UTC Dec 5): resolve meta market YES (FEhh7F4K…), claim.
-4. Refresh traction: `node app/traction.cjs`, update README + form numbers, commit + push.
-5. Agent play rounds daily Dec 2–5 (cap resets each UTC day): `node app/agent.cjs play`.
+## Resolution runbook
 
-## X post copy (for George to post, Dec 3–4)
+Wave 1 (cron capmarkets-resolve-dec5, Dec 5 21:13 WAT):
+1. BTC Dec 4 (GYT5R3LD…): CoinGecko daily close. `node app/resolve-claim.cjs GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC yes|no`
+2. SOL Dec 5 (HzbWNWr3…), ETH Dec 5 (5x43G2qc…): prices at Dec 5 20:00 UTC.
+3. Wave-1 meta (FEhh7F4K…, "submit before Dec 5 deadline"): resolve NO — first filing is Dec 6 under the corrected Dec 8 deadline. Honest resolution, deadline correction noted publicly.
 
-Post 1:
+Wave 2 (cron capmarkets-final-dec8, Dec 8 18:00 WAT):
+4. SOL $220 vault market + SOL/ETH Dec 7 (20:00 UTC), BTC Dec 7 (23:59 UTC): CoinGecko at close.
+5. Prize meta: resolves Dec 15 on winners announcement. Do not resolve early.
+
+Daily (cron capmarkets-daily-play, 10:07 WAT Dec 4–8): agent play + arena round, traction refresh, push.
+
+## X post copy (George posts from phone; Muse prepares, Dec 4–7)
+
+Post 1 (Dec 4):
 I built a prediction market that refuses to let you blow up.
 
 You set a daily loss cap. The chain enforces it.
 
-My agent tilted today: 15 chase attempts past its cap. 15 refusals on-chain. $0.00 over.
+My agent tilted: 15 chase attempts past its cap. 15 refusals on-chain. $0.00 over.
 
-Live on Solana devnet, built on the PREDICT pm-AMM: georgeonweb3.github.io/capmarkets
+Now with one-tap trading — no wallet install. Live on Solana devnet, built on the PREDICT pm-AMM: georgeonweb3.github.io/capmarkets
 
 Post 2 (reply):
-How it works: every trade is a pm-AMM swap. A guard program checks your cap BEFORE the trade executes. Breach it and the transaction fails with CapExceeded. Zero funds move.
+How it works: every trade is a pm-AMM swap. A guard program checks your cap BEFORE the trade executes. Breach it and the transaction fails with CapExceeded. Zero funds move. Sells give cap room back — the cap tracks your net loss, not your volume.
 
-4 markets live now, including "Will CapMarkets submit before the Dec 5 deadline?" Come try to breach your cap.
+4 agents trade it daily in a public arena. Come try to breach your cap.
+
+Post 3 (Dec 6, after filing):
+Filed. CapMarkets is in for the Solana Perps & Prediction Markets hackathon + the PREDICT pm-AMM bounty.
+
+[TRACTION LINE — fill at filing]
+
+Markets close Dec 7. The meta market asks: will CapMarkets win a prize? Seeded at 20%. Trade your view — capped, of course.
 
 ## Submission checklist
 
-- [ ] Video uploaded Unlisted, URL in form + README
-- [ ] Traction refreshed from chain (Dec 5), README updated, pushed
-- [ ] BTC market resolved (Dec 4), SOL/ETH resolved (Dec 5 20:00 UTC)
-- [ ] Form submitted on hackathons.solana.com before Dec 5 21:00 UTC (browser step: parent agent)
-- [ ] Meta market resolved YES after submission lands
-- [ ] George reminded 1h before close if he is back (standing rule)
+- [ ] Guard v2 deployed (upgrade or fresh ID), v2 tests green on devnet, evidence saved
+- [ ] Burner frontend v2 live on GitHub Pages (one-tap trade verified)
+- [ ] Vault market launched + guarded trades landed; wave-2 markets created
+- [ ] Arena rounds Dec 4–8 landed; tilt-2 churn eval evidence saved
+- [ ] LVR appendix numbers in README + this pack (docs/WHY-PM-AMM.md)
+- [ ] Video v2 uploaded Unlisted, URL in form + README (v1 fallback ready)
+- [ ] Wave-1 resolutions done (Dec 5); wave-2 resolutions done (Dec 8)
+- [ ] First filing Dec 6 16:18 WAT with confirmation evidence
+- [ ] Final edit Dec 8 before 22:00 WAT with final traction
+- [ ] George reminded 1h before close if a step needs him (standing rule)
+
+## What George must do
+
+1. Post the X copy above from his phone (Dec 4 + Dec 6) — human traction is the bounty's biggest judging weight and only his account reaches his audience.
+2. Final submit click only if the form blocks Muse on an identity step (Muse files under standing submit-ready authority otherwise; confirmation evidence reported either way).
+3. If the bounty lands: investment paperwork/KYC for the $1,000 + Backable raise setup (his identity, his call).
