@@ -15,7 +15,7 @@ const {
 const { AnchorProvider, Wallet } = require("@anchor-lang/core");
 const { PmAmmClient, PROTOCOL_DAO } = require("@pm-amm/sdk");
 const math = require("@pm-amm/sdk/math");
-const { getAssociatedTokenAddress, createAssociatedTokenAccountInstruction, createTransferInstruction } = require("@solana/spl-token");
+const { getAssociatedTokenAddress, createAssociatedTokenAccountInstruction, createAssociatedTokenAccountIdempotentInstruction, createTransferInstruction } = require("@solana/spl-token");
 
 const APP = __dirname;
 const ROOT = path.resolve(APP, "..");
@@ -86,6 +86,12 @@ function guardId() {
   const toml = fs.readFileSync(path.join(ROOT, "Anchor.toml"), "utf8");
   return new PublicKey(toml.match(/capmarkets\s*=\s*"([^"]+)"/)[1]);
 }
+/** True once guard v2 (sell netting) is deployed; set by the deploy step. */
+function guardV2Live() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(APP, "guard-v2-live.json"), "utf8")).live === true;
+  } catch (_) { return false; }
+}
 function makeClient(connection, kp) {
   return PmAmmClient.fromProvider(new AnchorProvider(connection, new Wallet(kp), { commitment: "confirmed" }), PM_AMM_ID, COLLATERAL_MINT);
 }
@@ -132,22 +138,25 @@ function findYFromX(xTarget, lEff) {
 }
 
 /**
- * Exact-ish quotes in human units (reserves from marketState are human
- * token units). Buy: SDK estimateSwapOutput (ignores fee) × 0.98 fee.
- * Sell YES t: solve a (USDC out before fee) with x+t−a = findXFromY(y−a)
- * (complete-set burn), then × 0.98. Sell NO symmetric.
+ * Quotes in MICRO units (reserves from marketState are micro-scale
+ * i80f48 numbers; L0 = 1e9 µUSDC). Fee: 2% comes off the USDC leg —
+ * on buys the curve trades 0.98·amountIn (SDK llms.txt), on sells the
+ * curve gross is reduced by 2%. Sell YES t: solve a (gross USDC out)
+ * with x+t−a = findXFromY(y−a) (complete-set burn), net = 0.98·a.
+ * Verified offline: buy 10 USDC at 50% (L=5e8) → 19.29 YES → sell
+ * back 9.60 USDC ≈ 10·0.98² minus impact.
  */
-function quoteBuy(st, amountUsdc, side) {
-  const est = math.estimateSwapOutput(st.x, st.y, st.lEff, amountUsdc, side);
-  return { output: est.output * 0.98, priceAfter: est.priceAfter };
+function quoteBuy(st, amountMicro, side) {
+  const est = math.estimateSwapOutput(st.x, st.y, st.lEff, amountMicro * 0.98, side);
+  return { output: est.output, priceAfter: est.priceAfter };
 }
-function quoteSell(st, tokens, side) {
-  let lo = 0, hi = tokens; // USDC out cannot exceed tokens sold (1 token ≤ 1 USDC)
-  for (let i = 0; i < 60; i++) {
+function quoteSell(st, tokensMicro, side) {
+  let lo = 0, hi = tokensMicro; // gross USDC out cannot exceed tokens sold
+  for (let i = 0; i < 80; i++) {
     const a = (lo + hi) / 2;
     let diff;
-    if (side === "yes") diff = findXFromY(st.y - a, st.lEff) - (st.x + tokens - a);
-    else diff = findYFromX(st.x - a, st.lEff) - (st.y + tokens - a);
+    if (side === "yes") diff = findXFromY(st.y - a, st.lEff) - (st.x + tokensMicro - a);
+    else diff = findYFromX(st.x - a, st.lEff) - (st.y + tokensMicro - a);
     if (diff < 0) lo = a; else hi = a;
   }
   return { output: ((lo + hi) / 2) * 0.98 };
@@ -211,16 +220,15 @@ async function guardedTrade(connection, client, GUARD_ID, traderKp, capPda, mark
   if (minOutput === undefined) {
     const m = await client.fetchMarket(market);
     const st = marketState(m);
-    const amt = amountMicro / 1e6;
     let q;
-    if (direction === "usdcToYes") q = quoteBuy(st, amt, "yes");
-    else if (direction === "usdcToNo") q = quoteBuy(st, amt, "no");
-    else if (direction === "yesToUsdc") q = quoteSell(st, amt, "yes");
-    else if (direction === "noToUsdc") q = quoteSell(st, amt, "no");
-    else if (direction === "yesToNo") { const s = quoteSell(st, amt, "yes"); q = quoteBuy(st, s.output, "no"); }
-    else if (direction === "noToYes") { const s = quoteSell(st, amt, "no"); q = quoteBuy(st, s.output, "yes"); }
+    if (direction === "usdcToYes") q = quoteBuy(st, amountMicro, "yes");
+    else if (direction === "usdcToNo") q = quoteBuy(st, amountMicro, "no");
+    else if (direction === "yesToUsdc") q = quoteSell(st, amountMicro, "yes");
+    else if (direction === "noToUsdc") q = quoteSell(st, amountMicro, "no");
+    else if (direction === "yesToNo") { const s = quoteSell(st, amountMicro, "yes"); q = quoteBuy(st, s.output, "no"); }
+    else if (direction === "noToYes") { const s = quoteSell(st, amountMicro, "no"); q = quoteBuy(st, s.output, "yes"); }
     else throw new Error("unknown direction " + direction);
-    minOutput = Math.max(0, Math.floor(q.output * 1e6 * 0.97));
+    minOutput = Math.max(0, Math.floor(q.output * 0.97));
   }
   const swapIx = await client.ix.swap({ signer: traderKp.publicKey, market, direction, amountIn: amountMicro, minOutput });
   const swapData = Buffer.from(swapIx.data);
@@ -241,10 +249,14 @@ async function guardedTrade(connection, client, GUARD_ID, traderKp, capPda, mark
 async function fundFromSpike(connection, spike, to, solAmount, usdcMicro) {
   const spikeAta = await getAssociatedTokenAddress(COLLATERAL_MINT, spike.publicKey);
   const toAta = await getAssociatedTokenAddress(COLLATERAL_MINT, to);
-  const tx = new Transaction()
-    .add(SystemProgram.transfer({ fromPubkey: spike.publicKey, toPubkey: to, lamports: Math.round(solAmount * LAMPORTS_PER_SOL) }))
-    .add(createAssociatedTokenAccountInstruction(spike.publicKey, toAta, to, COLLATERAL_MINT))
-    .add(createTransferInstruction(spikeAta, toAta, spike.publicKey, usdcMicro));
+  const tx = new Transaction();
+  if (solAmount > 0) tx.add(SystemProgram.transfer({ fromPubkey: spike.publicKey, toPubkey: to, lamports: Math.round(solAmount * LAMPORTS_PER_SOL) }));
+  if (usdcMicro > 0) {
+    // Idempotent: a plain ATA create fails ("Provided owner is not
+    // allowed") when the account already exists from an earlier run.
+    tx.add(createAssociatedTokenAccountIdempotentInstruction(spike.publicKey, toAta, to, COLLATERAL_MINT));
+    tx.add(createTransferInstruction(spikeAta, toAta, spike.publicKey, usdcMicro));
+  }
   const r = await send(connection, tx, [spike]);
   if (!r.ok) throw new Error("fund failed " + JSON.stringify(r.err));
   return r.sig;
@@ -261,7 +273,7 @@ async function tokenBalance(connection, owner, mint) {
 module.exports = {
   APP, ROOT, RPC, COLLATERAL_MINT, PM_AMM_ID, LAMPORTS_PER_SOL,
   patchConfirm, send, u64le, customCode, decodeCap,
-  loadOrCreateKeypair, loadKeypair, guardId, makeClient, readMarkets, writeJsonAtomic,
+  loadOrCreateKeypair, loadKeypair, guardId, guardV2Live, makeClient, readMarkets, writeJsonAtomic,
   marketState, quoteBuy, quoteSell, ensureAtas, initCap, readCap, guardedTrade,
   fundFromSpike, tokenBalance, sleep,
 };

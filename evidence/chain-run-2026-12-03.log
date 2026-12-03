@@ -345,3 +345,25 @@ exit 1
 }
 evidence: /home/hatch/workspace/scratch/solana-capmarkets/evidence/traction-2026-12-03.json
 exit 0
+[main 9bab623] CapMarkets Dec 3: wave-2 markets, arena, vault, traction refresh
+ 20 files changed, 3566 insertions(+), 191 deletions(-)
+ create mode 100644 app/GUARD-V2-NOTES.md
+ create mode 100644 app/arena.cjs
+ create mode 100644 app/chain-run.sh
+ create mode 100644 app/create-markets-2.cjs
+ create mode 100644 app/lib.cjs
+ create mode 100644 app/lvr-sim.cjs
+ create mode 100644 app/quote-test.cjs
+ create mode 100644 app/test-devnet-v2.cjs
+ create mode 100644 app/vault-market.cjs
+ create mode 100644 docs/WHY-PM-AMM.md
+ create mode 100644 evidence/chain-run-2026-12-03.log
+ create mode 100644 evidence/lvr-sim-2026-12-03.json
+To https://github.com/georgeonweb3/capmarkets.git
+   0d6d127..9bab623  main -> main
+chain-run done 2026-12-03T13:28:59Z
+      "guardedVolumeMicro": 0,
+      "traders": 0
+    }
+  ]
+}

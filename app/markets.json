@@ -64,6 +64,39 @@
       "marketPda": "HVXquGE69eSfYP5WDeje3NKWzcXHgLe31miMthWnCpoB",
       "createSig": "5MryKVzg3Vm4YL1bazPJcvKH32ddPcWSyxo7qemE945dWo2cQzzz73J6LrrRxHnJy25LUiVP31cgv7xArZNE2GnT",
       "creator": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV"
+    },
+    {
+      "name": "Will ETH close above $4,000 on Dec 7?",
+      "endUtc": "2026-12-07T20:00:00Z",
+      "seedUsdc": 200,
+      "initialPriceBps": 5000,
+      "source": "CoinGecko ETH/USD price at Dec 7 20:00 UTC",
+      "kind": "binary",
+      "marketId": "73957489082115",
+      "marketPda": "GDGPVP6UjqDw5xMyq1ZYWcA4cpKpw31Nhs63it4ySqCp",
+      "createSig": "5DLQuf29LJWZt2qzbkLTpxb7suitLtRTuUDvPKvSS23SBrKQiyLARsQFEBdfbVYozYz8xw2pWT16RL6dYtjyytPg",
+      "creator": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV"
+    },
+    {
+      "name": "Will CapMarkets win a prize in this hackathon?",
+      "endUtc": "2026-12-15T23:59:00Z",
+      "seedUsdc": 100,
+      "initialPriceBps": 2000,
+      "source": "hackathons.solana.com winners announcement (judging through Dec 15)",
+      "kind": "binary",
+      "marketId": "112427103412109",
+      "marketPda": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+      "createSig": "4wgVugU4JM61PS9od4irgN8PMcP9bw5vGSHphYQXQMuSg7QJoxtn73Ya4Rkma9gW6zvb4tcmbjTQX2m1Wa8A1d2J",
+      "creator": "3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV"
+    },
+    {
+      "name": "Will SOL close above $220 on Dec 7?",
+      "marketPda": "bNsmtvrj96qeCm8AgMmQ3UcYMMf21HUkwD5xKhjR5AD",
+      "endUtc": "2026-12-07T20:00:00Z",
+      "kind": "vault",
+      "committers": 3,
+      "vaultPda": "GkmdVzP9nCH73gESqE2BSMdCw3iepoVmJm6WwBJVRdgg",
+      "createSig": "3smKPv1DCgFhEcDxbfD5CeQQNkjiqExeiMTutre3Z41rTvFSUTBTTJn6oxd3xfdLuR2b4aahL9iZQ7uUBT7JK6d8"
     }
   ]
 }

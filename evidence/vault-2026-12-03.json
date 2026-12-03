@@ -1,0 +1,40 @@
+{
+  "when": "2026-12-03T16:18:34.420Z",
+  "vaultPda": "GkmdVzP9nCH73gESqE2BSMdCw3iepoVmJm6WwBJVRdgg",
+  "marketPda": "bNsmtvrj96qeCm8AgMmQ3UcYMMf21HUkwD5xKhjR5AD",
+  "commits": [
+    {
+      "wallet": "spike",
+      "side": "yes",
+      "usdc": 60,
+      "sig": "65TDK3N72fST5BDAnfvQm1PFAVJm2aXdkFwrrqXPZycCHPjS4C68jZ8BYo7zSLaFCMQ9UurMpnGMqngGEN7j7nv"
+    },
+    {
+      "wallet": "agent",
+      "side": "no",
+      "usdc": 50,
+      "sig": "CmrWp1MFNbyJr2bxw1rJMuKwDzXHinJckGB5WgygfQxVvBpqNevjfcmaFwUFLv4R2Uh4WJYYV2GEMT3oDNZ8mtG"
+    },
+    {
+      "wallet": "momentum",
+      "side": "yes",
+      "usdc": 40,
+      "sig": "36q2Y8uWTb7Kd3mNbVknMv1eyBwpZtBn6SzaEA8H1Gf7CpbCDF72yNfNYiWCSUuuZ7xzyGmzpPP3zumtqYM83uyB"
+    }
+  ],
+  "launch": "{\"marketId\":222513040476164,\"marketPda\":\"bNsmtvrj96qeCm8AgMmQ3UcYMMf21HUkwD5xKhjR5AD\",\"signature\":\"2SQ4yDxEvadjCFF1CnaHnAEjDufmzQYYyU2EqkhGD3TL9LoA9n9jmdRJeznht6GkV6Z3DUnQgfXHKoJrwePCAtff\"}",
+  "claims": [
+    {
+      "wallet": "spike-keypair.json",
+      "sig": "3pyWMrtkDD5x6UT1St4zdwQRuhLFDXfP5Q9YhdDzMGWQMqgLsiHVC8GUm8zAVYo85i4ybZ4Rd3KNyAm8VrFVoXyj"
+    },
+    {
+      "wallet": "agent-keypair.json",
+      "sig": "5qtGny5CXVWQDzbJbLBMSpueiMQfK7gva8e18VknMyn85LGSxVP65sc7xi43VUK5qtMVSjbQSzopv8qYeKCtLx6e"
+    },
+    {
+      "wallet": "arena-momentum-keypair.json",
+      "sig": "43h6WG4wAvrxpVf68EfzczjybAbX9z2RhgLRWQeuRxGCKeCmzfiLcKK7vzxWRQaRJhykUmhcTbxAv6RSbLsQ2wA"
+    }
+  ]
+}

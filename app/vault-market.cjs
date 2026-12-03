@@ -39,14 +39,30 @@ async function main() {
   if (marketDurationSecs < 3600) throw new Error("vault market window too short: " + marketDurationSecs);
 
   console.log("createVault:", VAULT.name);
-  const vault = await creator.send.createVault({
-    name: VAULT.name,
-    commitDurationSecs: VAULT.commitDurationSecs,
-    marketDurationSecs,
-    minTotalUsdc: VAULT.minTotalUsdc,
-  });
-  console.log("  vault", vault.vaultPda, "sig", vault.signature);
-  const vaultPda = new PublicKey(vault.vaultPda);
+  // Reuse the vault from the failed Dec 3 run if its commit window is
+  // still open; otherwise create a fresh one.
+  let vaultPda = new PublicKey("JCRpSYnY3t8ywJFzH3SfUS6WnN6pVQwQDxSewVFSTXDG");
+  let vault = null;
+  try {
+    const existing = await creator.fetchVault(vaultPda);
+    const nowSec = Math.floor(Date.now() / 1000);
+    const commitEnd = existing ? Number(existing.commitEndTs || existing.commit_end_ts || 0) : 0;
+    console.log("  existing vault commitEnd:", commitEnd, "now:", nowSec);
+    if (!existing || (commitEnd && commitEnd <= nowSec)) vaultPda = null;
+  } catch (_) { vaultPda = null; }
+  if (!vaultPda) {
+    vault = await creator.send.createVault({
+      name: VAULT.name,
+      commitDurationSecs: VAULT.commitDurationSecs,
+      marketDurationSecs,
+      minTotalUsdc: VAULT.minTotalUsdc,
+    });
+    console.log("  vault", vault.vaultPda, "sig", vault.signature);
+    vaultPda = new PublicKey(vault.vaultPda);
+  } else {
+    vault = { vaultPda: vaultPda.toBase58(), signature: "f24si1AWHJL3Rorp4NTRcCURmq8dgeAjF9ZqYWF9V5i3jL3a2oEqzMJtGAnL9YFhvDSjFeFCrTd6kbfm1MHDwTo" };
+    console.log("  reusing vault", vault.vaultPda);
+  }
 
   const commitSigs = [];
   for (const c of VAULT.commits) {

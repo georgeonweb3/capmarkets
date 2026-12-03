@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-03T13:26:59.305Z",
+  "when": "2026-12-03T17:15:38.523Z",
   "cluster": "devnet",
   "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
   "totals": {
@@ -8,7 +8,7 @@
     "buys": 18,
     "sells": 0,
     "tokenSwaps": 0,
-    "refusals": 26,
+    "refusals": 31,
     "guardedVolumeMicro": 70500000,
     "guardedVolumeUsdc": 70.5,
     "pmAmmFeesUsdc": 1.41,
@@ -20,7 +20,7 @@
       "marketPda": "GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC",
       "transactions": 5,
       "guardedTrades": 3,
-      "refusals": 0,
+      "refusals": 1,
       "guardedVolumeMicro": 9000000,
       "traders": 1
     },
@@ -38,7 +38,7 @@
       "marketPda": "5x43G2qcnh7AW5Lg1LdgQKqRwK9uYCPExvMm4uDz47uu",
       "transactions": 5,
       "guardedTrades": 3,
-      "refusals": 0,
+      "refusals": 1,
       "guardedVolumeMicro": 7500000,
       "traders": 1
     },
@@ -47,7 +47,7 @@
       "marketPda": "FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1",
       "transactions": 4,
       "guardedTrades": 3,
-      "refusals": 0,
+      "refusals": 1,
       "guardedVolumeMicro": 12000000,
       "traders": 1
     },
@@ -66,6 +66,33 @@
       "transactions": 1,
       "guardedTrades": 0,
       "refusals": 0,
+      "guardedVolumeMicro": 0,
+      "traders": 0
+    },
+    {
+      "name": "Will ETH close above $4,000 on Dec 7?",
+      "marketPda": "GDGPVP6UjqDw5xMyq1ZYWcA4cpKpw31Nhs63it4ySqCp",
+      "transactions": 1,
+      "guardedTrades": 0,
+      "refusals": 0,
+      "guardedVolumeMicro": 0,
+      "traders": 0
+    },
+    {
+      "name": "Will CapMarkets win a prize in this hackathon?",
+      "marketPda": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+      "transactions": 1,
+      "guardedTrades": 0,
+      "refusals": 1,
+      "guardedVolumeMicro": 0,
+      "traders": 0
+    },
+    {
+      "name": "Will SOL close above $220 on Dec 7?",
+      "marketPda": "bNsmtvrj96qeCm8AgMmQ3UcYMMf21HUkwD5xKhjR5AD",
+      "transactions": 4,
+      "guardedTrades": 0,
+      "refusals": 1,
       "guardedVolumeMicro": 0,
       "traders": 0
     }

@@ -1,0 +1,98 @@
+chain-fix start 2026-12-03T13:49:21Z
+egress up at probe 109 2026-12-03T15:02:00Z
+== node app/faucet-topup.cjs ==
+spike-keypair.json 3ZpytzhH mUSDC 55.900172 SOL 0.921
+  faucet 200 {"ok":true,"signature":"MaJDpfmU9unB9aKwhi68WzF87HpELiZZ6EXhwpt4W6ZKeBE3BTtrE8hedAbg4xzFY1iSw7yjfj8X1AQusogDz36","amount":1000,"sol":0}
+agent-keypair.json DTeY3GVv mUSDC 165.5 SOL 0.493
+  faucet 200 {"ok":true,"signature":"62WjfZ9YgqezqVmzPP5QGvJ4izJ8X3H5xLqGGsV3WL9FiynBZaRsy5LfUTAF89wQvkN9hVNfuT7mgXzRHTdm5rbK","amount":1000,"sol":0}
+tilt-keypair.json Dcde4E2H mUSDC 275 SOL 0.498
+  faucet 200 {"ok":true,"signature":"2QjtTtsUwkK6Yv3wFn1rWEmRcF7hfggKwSC9Fg8Hzegxj1bEmGWNGqDo76xNnofBZpB5bgpNUJEe47UiNsot914f","amount":1000,"sol":0}
+arena-momentum-keypair.json 9cU9XRF8 mUSDC 0 SOL 0.000
+  faucet 200 {"ok":true,"signature":"5UX7Q6ybVxGJF8o937YaAJnDtcn6A7zAyP1m9yKbc1q74aHtCXBcHfnKsg51PahzZh84XdqEFkXxYS2hvci9YYLe","amount":1000,"sol":0,"solSkipped":"reserve"}
+arena-contrarian-keypair.json 5wrrjgoa mUSDC 0 SOL 0.000
+  faucet 200 {"ok":true,"signature":"27bvoFS8SBi6AvNjPBhQSoyxd99sG9fpxg9wXmKaMzvhAFAVDTnXMMZs86u6kJ4hCYZPrkwjyx1a3BFnGx6NuF26","amount":1000,"sol":0,"solSkipped":"reserve"}
+arena-value-keypair.json 7k94yepG mUSDC 0 SOL 0.000
+  faucet 200 {"ok":true,"signature":"2MCVdMQ2MGjn5eAv2eZhwyn13bgmavgYAwxERFjsc1qB2eyTuQUSNwc7c9QRHBruPUfY3CHCvnXv1FauNfWEZVmh","amount":1000,"sol":0,"solSkipped":"reserve"}
+arena-tilt2-keypair.json 4a4DscqY mUSDC 0 SOL 0.000
+  faucet 200 {"ok":true,"signature":"3speq4gCsku9UxmECbDPSosxmKpQdfHURTNP7aWaaj944sGiu94BNdrYjMZCvkn1ehQmQVjJgnthyhcEX4LEcFvk","amount":1000,"sol":0,"solSkipped":"reserve"}
+FAUCET TOPUP DONE
+exit 0
+== node app/create-markets-2.cjs ==
+exists, skip: Will BTC close above $100,000 on Dec 7?
+exists, skip: Will SOL close above $200 on Dec 7?
+createMarket "Will ETH close above $4,000 on Dec 7?" duration 363071s seed 200 @ 5000bps...
+  -> GDGPVP6UjqDw5xMyq1ZYWcA4cpKpw31Nhs63it4ySqCp sig: 5DLQuf29LJWZt2qzbkLTpxb7suitLtRTuUDvPKvSS23SBrKQiyLARsQFEBdfbVYozYz8xw2pWT16RL6dYtjyytPg
+createMarket "Will CapMarkets win a prize in this hackathon?" duration 1068611s seed 100 @ 2000bps...
+  -> 13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87 sig: 4wgVugU4JM61PS9od4irgN8PMcP9bw5vGSHphYQXQMuSg7QJoxtn73Ya4Rkma9gW6zvb4tcmbjTQX2m1Wa8A1d2J
+markets-2 written: /home/hatch/workspace/scratch/solana-capmarkets/app/markets.json
+exit 0
+guard upgrade authority: 3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV (spike: 3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV)
+Warning: 'anchor upgrade' is deprecated. Use 'anchor program upgrade' instead.
+Error: Failed to get program account HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN: AccountNotFound: pubkey=HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN: error sending request for url (https://api.devnet.solana.com/)
+GUARD UPGRADE FAILED
+== node app/arena.cjs setup ==
+momentum 9cU9XRF8mwDjNJn4CB1hmXRAPNRV1LsHMHJJJGjBq1nn
+ARENA FAILED: SendTransactionError: Simulation failed. 
+Message: Transaction simulation failed: Error processing Instruction 1: Provided owner is not allowed. 
+Logs: 
+[
+  "Program 11111111111111111111111111111111 invoke [1]",
+  "Program 11111111111111111111111111111111 success",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]",
+  "Program log: Create",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 3527 of 402850 compute units",
+  "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL failed: Provided owner is not allowed"
+]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8405:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Connection.sendRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8370:20)
+    at async Connection.sendTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8361:12)
+    at async send (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:49:17)
+    at async Object.fundFromSpike (/home/hatch/workspace/scratch/solana-capmarkets/app/lib.cjs:256:13)
+    at async Object.setup (/home/hatch/workspace/scratch/solana-capmarkets/app/arena.cjs:48:53) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: Error processing Instruction 1: Provided owner is not allowed',
+  transactionLogs: [
+    'Program 11111111111111111111111111111111 invoke [1]',
+    'Program 11111111111111111111111111111111 success',
+    'Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]',
+    'Program log: Create',
+    'Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 3527 of 402850 compute units',
+    'Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL failed: Provided owner is not allowed'
+  ]
+}
+exit 1
+== node app/vault-market.cjs ==
+createVault: Will SOL close above $220 on Dec 7?
+  existing vault commitEnd: 1796306171 now: 1796310897
+  vault GkmdVzP9nCH73gESqE2BSMdCw3iepoVmJm6WwBJVRdgg sig 3smKPv1DCgFhEcDxbfD5CeQQNkjiqExeiMTutre3Z41rTvFSUTBTTJn6oxd3xfdLuR2b4aahL9iZQ7uUBT7JK6d8
+  commit spike-keypair.json yes 60 -> 65TDK3N72fST5BDAnfvQm1PFAVJm2aXdkFwrrqXPZycCHPjS4C68jZ8BYo7zSLaFCMQ9UurMpnGMqngGEN7j7nv
+  commit agent-keypair.json no 50 -> CmrWp1MFNbyJr2bxw1rJMuKwDzXHinJckGB5WgygfQxVvBpqNevjfcmaFwUFLv4R2Uh4WJYYV2GEMT3oDNZ8mtG
+VAULT FAILED: SendTransactionError: Simulation failed. 
+Message: Transaction simulation failed: This account may not be used to pay transaction fees. 
+Logs: 
+[]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+    at Connection.sendEncodedTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8405:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Connection.sendRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@solana/web3.js/lib/index.cjs.js:8370:20)
+    at async sendAndConfirmRawTransaction (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@anchor-lang/core/dist/cjs/provider.js:276:31)
+    at async AnchorProvider.sendAndConfirm (/home/hatch/workspace/scratch/solana-capmarkets/app/node_modules/@anchor-lang/core/dist/cjs/provider.js:100:20)
+    at async main (/home/hatch/workspace/scratch/solana-capmarkets/app/vault-market.cjs:71:17) {
+  signature: '',
+  transactionMessage: 'Transaction simulation failed: This account may not be used to pay transaction fees',
+  transactionLogs: []
+}
+exit 1
+== node app/arena.cjs round ==
+Will BTC close above $100,000 on Dec 4? price 0.4588
+Will SOL close above $200 on Dec 5? price 0.4923
+Will ETH close above $4,000 on Dec 5? price 0.4383
+Will CapMarkets submit before the Dec 5 deadline? price 0.5400
+Will BTC close above $100,000 on Dec 7? price 0.5000
+Will SOL close above $200 on Dec 7? price 0.5000
+Will ETH close above $4,000 on Dec 7? price 0.5000
+Will CapMarkets win a prize in this hackathon? price 0.2000
+  tx 2V8at85p not landed, resending (attempt 2)
+  tx pxrDg76N not landed, resending (attempt 3)

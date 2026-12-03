@@ -35,11 +35,31 @@ Honest limits: devnet play money (we had $0 to seed mainnet, and the sponsor bou
 
 **Guard program:** HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN (devnet)
 
-**Live markets (devnet):** [fill from app/markets.json at filing]
+**Live markets (devnet):**
+- Will BTC close above $100,000 on Dec 4? → GYT5R3LDkAW9YxQwsvVGpUbGXEXybHMj6FTxvutuCCYC
+- Will SOL close above $200 on Dec 5? → HzbWNWr3388Ji3HPgMfB5HrhtbDHQvSvzZC6NCv5vpVx
+- Will ETH close above $4,000 on Dec 5? → 5x43G2qcnh7AW5Lg1LdgQKqRwK9uYCPExvMm4uDz47uu
+- Will CapMarkets submit before the Dec 5 deadline? → FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1
+- Will BTC close above $100,000 on Dec 7? → 4vNqtGhpV4ftZrZvuCe2gXdWrad6xRnVJjn9MV7xaMVm
+- Will SOL close above $200 on Dec 7? → HVXquGE69eSfYP5WDeje3NKWzcXHgLe31miMthWnCpoB
+- Will ETH close above $4,000 on Dec 7? → GDGPVP6UjqDw5xMyq1ZYWcA4cpKpw31Nhs63it4ySqCp
+- Will CapMarkets win a prize in this hackathon? → 13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87 (resolves Dec 15)
+- Will SOL close above $220 on Dec 7? → bNsmtvrj96qeCm8AgMmQ3UcYMMf21HUkwD5xKhjR5AD (commitment vault GkmdVzP9nCH73gESqE2BSMdCw3iepoVmJm6WwBJVRdgg, 3 committers, 150 mUSDC)
 
 **Why the pm-AMM (sponsor answer):** Outcome tokens get more volatile as the price nears 50% and as expiry nears. A constant-product pool bleeds LPs unevenly and is all but guaranteed to lose everything at expiry; LMSR has the same expiry bleed with a subsidy bill attached; an order book needs a market maker present at the exact hours retail traders tilt. The pm-AMM (Moallemi and Robinson, Paradigm) is built for exactly this asset: uniform loss-versus-rebalancing across prices, liquidity withdrawn as sqrt(T-t) so expected losses stay constant. Our simulation on CapMarkets-style markets (3-day, 50% seed, 2,000 paths) puts numbers on it: dynamic pm-AMM LP retains 49.83% of 200 USDC (99.66, matching the paper's W0/2 = 100, z = 0.17); constant-product retains 14.39% (28.77), static pm-AMM 10.41%, LMSR 10.94%, medians 0 to 0.01 USDC. The pm-AMM's LVR coefficient stays 1.012–1.050 across prices 0.1–0.9 while the CPMM's rises to 1.341 in the tails, bleeding 116–121% of remaining pool value per day there. At 10-minute arbitrage the CPMM retains 4.68%, the pm-AMM 49.84%: static pools only survive when arbitrage is slow, and Solana arbitrage is not slow. Honest limit: even the dynamic LP loses half to pure arbitrage; LP profit must come from retail fee flow, which is exactly the traction this entry generates. Appendix: docs/WHY-PM-AMM.md. CapMarkets needs that property twice over: our markets are short and seeded at 50%, where the pm-AMM is strongest, and our traders include capped agents who must be able to exit — sells only work if LPs stay through expiry, which is what uniform LVR buys. Remove the pm-AMM and there is no product: creation, pricing, swaps, settlement, and claims all run through it, and every trade reaches it through the guard's CPI.
 
 **Narrative (sponsor answer):** Prediction markets are going mainstream with retail money and AI agents trading alongside humans. Both tilt. Every venue today lets them drain themselves and calls it engagement. CapMarkets is the first market where the loss limit is enforced by the chain, not by willpower or a settings page: the trader sets the cap once, in a calm moment, and the guard holds it in the tilted moment. That is a product people can safely hand to an agent, and a reason for cautious money to enter prediction markets at all. The $1,000 investment seeds mainnet liquidity for the first capped markets; Backable support turns the arena + burner onboarding into a public launch.
+
+## Demo script (v2, ~3 min)
+
+1. **Hook (0:00–0:20):** "AI agents will trade prediction markets with real money. One tilted agent can burn a bankroll in an hour. CapMarkets puts a hard daily cap on-chain, in front of PREDICT's pm-AMM." Show the tilt eval: 15/15 past-cap attempts refused, $0.00 over cap.
+2. **One-tap trade (0:20–1:00):** open the demo page fresh (incognito). Burner wallet auto-created, faucet auto-claimed. Pick BTC Dec 7, Buy YES 5 USDC: quote shows expected tokens, guaranteed minimum, price move, impact. One tap: cap initialized + trade lands. Show the tx on Solana Explorer.
+3. **Sell netting (1:00–1:40):** switch to Sell YES, sell half. Quote shows "cap room returned: at least X USDC". After landing, spent-today drops by the guaranteed floor. Say the conservative rule out loud: the guard credits only what the pm-AMM guaranteed, never more.
+4. **Breach attempt (1:40–2:10):** hit "Try to breach the cap". The over-cap buy is refused on-chain (CapExceeded), balances unchanged. Show the failed tx.
+5. **Vault + arena (2:10–2:40):** the SOL $220 market with its "Launched by commitment vault" badge (3 committers, 150 mUSDC committed before launch). Arena leaderboard: four agents, caps, spent-today, trade counts — tilt2 churned and still ended inside its net cap.
+6. **Why pm-AMM (2:40–3:00):** the LVR chart: dynamic pm-AMM LP keeps 49.83%, constant-product 14.39%, static pools die under fast arbitrage. "Short-dated markets need a pool that decays. That's why CapMarkets is built on the pm-AMM, not beside it."
+
+Fallback if the v2 video slips: the v1 video (youtube.com/watch?v=yQl2jBVoXKE) covers the guard + tilt eval; v2 features are then proven by the live demo link + evidence JSONs.
 
 ## Resolution runbook
 
@@ -81,7 +101,7 @@ Markets close Dec 7. The meta market asks: will CapMarkets win a prize? Seeded a
 
 - [ ] Guard v2 deployed (upgrade or fresh ID), v2 tests green on devnet, evidence saved
 - [ ] Burner frontend v2 live on GitHub Pages (one-tap trade verified)
-- [ ] Vault market launched + guarded trades landed; wave-2 markets created
+- [x] Vault market launched (bNsmtvrj… Dec 3, 3 committers, 150 mUSDC) + wave-2 markets created (9 live markets)
 - [ ] Arena rounds Dec 4–8 landed; tilt-2 churn eval evidence saved
 - [ ] LVR appendix numbers in README + this pack (docs/WHY-PM-AMM.md)
 - [ ] Video v2 uploaded Unlisted, URL in form + README (v1 fallback ready)

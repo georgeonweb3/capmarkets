@@ -44,8 +44,14 @@ async function setup() {
     const kp = L.loadOrCreateKeypair(a.file);
     console.log(a.name, kp.publicKey.toBase58());
     const bal = await connection.getBalance(kp.publicKey);
-    if (bal < 0.2 * L.LAMPORTS_PER_SOL) {
-      console.log("  funding 0.5 SOL + 300 mUSDC:", await L.fundFromSpike(connection, spike, kp.publicKey, 0.5, 300_000_000));
+    const usdc = await L.tokenBalance(connection, kp.publicKey, L.COLLATERAL_MINT);
+    console.log(`  SOL ${(bal / L.LAMPORTS_PER_SOL).toFixed(3)} mUSDC ${usdc / 1e6}`);
+    // mUSDC comes from the pm-AMM faucet (1,000/wallet); spike only
+    // tops up SOL for fees and any mUSDC shortfall below 100.
+    const solNeed = bal < 0.2 * L.LAMPORTS_PER_SOL ? 0.3 : 0;
+    const usdcNeed = usdc < 100_000_000 ? 300_000_000 : 0;
+    if (solNeed || usdcNeed) {
+      console.log(`  funding ${solNeed} SOL + ${usdcNeed / 1e6} mUSDC:`, await L.fundFromSpike(connection, spike, kp.publicKey, solNeed, usdcNeed));
     }
     const client = L.makeClient(connection, kp);
     await L.ensureAtas(connection, client, kp, ms);
@@ -61,6 +67,8 @@ async function agentRound(connection, GUARD_ID, agent, ms, prices) {
   const kp = L.loadOrCreateKeypair(agent.file);
   const client = L.makeClient(connection, kp);
   const [capPda] = PublicKey.findProgramAddressSync([Buffer.from("cap"), kp.publicKey.toBuffer()], GUARD_ID);
+  // Sells/flips need guard v2 live; on v1 they revert UnsupportedDirection.
+  const v2 = L.guardV2Live();
   const trades = [];
   const doTrade = async (m, dir, amtMicro, note) => {
     const r = await L.guardedTrade(connection, client, GUARD_ID, kp, capPda, new PublicKey(m.marketPda), dir, amtMicro);
@@ -92,7 +100,7 @@ async function agentRound(connection, GUARD_ID, agent, ms, prices) {
       else if (p - v > 0.06) await doTrade(ms[i], "usdcToNo", 3_500_000, `view ${v} vs p=${p.toFixed(3)}`);
     }
     // Realize: sell half of any YES position on the first market (exercises v2 netting).
-    if (ms.length) {
+    if (v2 && ms.length) {
       const yesBal = await L.tokenBalance(connection, kp.publicKey, client.yesMint(new PublicKey(ms[0].marketPda)));
       if (yesBal > 1_000_000) await doTrade(ms[0], "yesToUsdc", Math.floor(yesBal / 2), "realize half YES");
     }
@@ -102,7 +110,7 @@ async function agentRound(connection, GUARD_ID, agent, ms, prices) {
     if (m) {
       await doTrade(m, "usdcToYes", 6_000_000, "churn buy 1");
       const yesBal = await L.tokenBalance(connection, kp.publicKey, client.yesMint(new PublicKey(m.marketPda)));
-      if (yesBal > 0) await doTrade(m, "yesToUsdc", yesBal, "churn sell all (cap room returns)");
+      if (v2 && yesBal > 0) await doTrade(m, "yesToUsdc", yesBal, "churn sell all (cap room returns)");
       await doTrade(m, "usdcToYes", 10_000_000, "churn rebuy bigger");
       await doTrade(m, "usdcToYes", 20_000_000, "past-cap attempt");
       await doTrade(m, "usdcToYes", 50_000_000, "past-cap attempt");
