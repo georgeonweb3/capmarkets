@@ -101,3 +101,9 @@ exit 1
 == node app/fill-frontend.cjs ==
 frontend filled: 9 markets, 0 arena agents
 exit 0
+[main 1475241] CapMarkets Dec 3: guard v2 (SBPFv3) deployed, arena live, traction + frontend refresh
+ 1 file changed, 103 insertions(+)
+ create mode 100644 evidence/chain-fix4-2026-12-03.log
+fatal: unable to access 'https://github.com/georgeonweb3/capmarkets.git/': Proxy CONNECT aborted due to timeout
+PUSH FAILED
+chain-fix4 done 2026-12-03T18:56:10Z
