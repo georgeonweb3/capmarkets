@@ -24,13 +24,13 @@ run() { echo "== $* =="; "$@"; local rc=$?; echo "exit $rc"; return $rc; }
 # --- SBPFv3 build ---
 if [ ! -d "$HOME/.cache/solana/v1.57/platform-tools" ]; then
   if [ ! -f /tmp/platform-tools-linux-x86_64.tar.bz2 ]; then
-    (cd /tmp && gh release download v1.57 -R anza-xyz/platform-tools -p 'platform-tools-linux-x86_64.tar.bz2' --clobber) || true
+    (cd /tmp && timeout 600 gh release download v1.57 -R anza-xyz/platform-tools -p 'platform-tools-linux-x86_64.tar.bz2' --clobber) || true
   fi
   if [ -f /tmp/platform-tools-linux-x86_64.tar.bz2 ]; then
     mkdir -p "$HOME/.cache/solana/v1.57/platform-tools"
     tar -xjf /tmp/platform-tools-linux-x86_64.tar.bz2 -C "$HOME/.cache/solana/v1.57/platform-tools" --strip-components=1 || tar -xjf /tmp/platform-tools-linux-x86_64.tar.bz2 -C "$HOME/.cache/solana/v1.57/platform-tools"
   else
-    cargo-build-sbf --install-only --tools-version v1.57 || true
+    timeout 600 cargo-build-sbf --install-only --tools-version v1.57 || true
   fi
 fi
 run cargo-build-sbf --manifest-path programs/capmarkets/Cargo.toml --arch v3 --tools-version v1.57 --sbf-out-dir target/deploy
@@ -45,7 +45,17 @@ run node app/sol-consolidate.cjs
 solana program close --buffers --url devnet -k app/spike-keypair.json --recipient app/spike-keypair.json || true
 echo "spike balance after buffer reclaim: $(solana balance 3ZpytzhH46Y3sgu9rxFVa4Mew1L6QVRVNEY3KXX85PRV --url devnet 2>/dev/null)"
 
-if [ ! -f app/guard-v2-live.json ] && [ "$BUILD_OK" = 0 ]; then
+# Re-probe: the tools download + build may have outlived the egress
+# window that opened this run. Only start the multi-tx upgrade into
+# a live window; a half-written buffer is reclaimable but wasted time.
+up2=0
+for i in $(seq 1 15); do
+  if probe; then echo "egress up at pre-upgrade probe $i $(date -u +%FT%TZ)"; up2=1; break; fi
+  sleep 20
+done
+[ "$up2" = 1 ] || echo "egress down at pre-upgrade probe; upgrade deferred to next window"
+
+if [ ! -f app/guard-v2-live.json ] && [ "$BUILD_OK" = 0 ] && [ "$up2" = 1 ]; then
   if anchor upgrade target/deploy/capmarkets.so \
       --program-id HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN \
       --provider.cluster devnet --provider.wallet app/spike-keypair.json; then

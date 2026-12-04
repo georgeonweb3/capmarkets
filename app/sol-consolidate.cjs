@@ -4,19 +4,29 @@
  * 0.05 SOL in each source wallet. Also retries airdrops to spike.
  */
 "use strict";
+const fs = require("fs");
+const path = require("path");
 const { Connection, SystemProgram, Transaction, LAMPORTS_PER_SOL } = require("@solana/web3.js");
 const L = require("./lib.cjs");
 
 async function main() {
   const connection = new Connection(L.RPC, "confirmed"); L.patchConfirm(connection);
   const spike = L.loadKeypair("spike-keypair.json");
-  const sources = ["agent-keypair.json", "tilt-keypair.json",
-    "arena-momentum-keypair.json", "arena-contrarian-keypair.json", "arena-value-keypair.json", "arena-tilt2-keypair.json"];
-  for (const f of sources) {
+  // Per-wallet keep: arena wallets keep 0.05 (setup tops them up),
+  // agent/tilt keep 0.02 (fees only), throwaway test traders keep
+  // ~nothing. Test-trader files exist only after a test run starts.
+  const sources = [
+    ["agent-keypair.json", 0.02], ["tilt-keypair.json", 0.02],
+    ["arena-momentum-keypair.json", 0.05], ["arena-contrarian-keypair.json", 0.05],
+    ["arena-value-keypair.json", 0.05], ["arena-tilt2-keypair.json", 0.05],
+    ["test-trader-keypair.json", 0.002], ["test-trader2-keypair.json", 0.002],
+  ];
+  for (const [f, keepSol] of sources) {
+    if (!fs.existsSync(path.join(L.APP, f))) { console.log(f, "absent, skipped"); continue; }
     const kp = L.loadOrCreateKeypair(f);
     const bal = await connection.getBalance(kp.publicKey);
     console.log(f, (bal / LAMPORTS_PER_SOL).toFixed(4), "SOL");
-    const keep = 0.05 * LAMPORTS_PER_SOL;
+    const keep = keepSol * LAMPORTS_PER_SOL;
     if (bal > keep + 5000) {
       const tx = new Transaction().add(SystemProgram.transfer({
         fromPubkey: kp.publicKey, toPubkey: spike.publicKey, lamports: bal - keep,

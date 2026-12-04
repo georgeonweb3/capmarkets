@@ -21,3 +21,10 @@ custom-panic = []
 
 [dependencies]
 anchor-lang = { version = "=1.2.2", features = ["init-if-needed"] }
+
+# Size-optimized release: upgrade buffer rent scales with .so size
+# (~6960 lamports/byte), and devnet SOL for the v2 upgrade is tight.
+# Semantics unchanged (same source, overflow behavior untouched).
+[profile.release]
+opt-level = "z"
+codegen-units = 1
