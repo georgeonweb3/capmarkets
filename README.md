@@ -10,7 +10,7 @@ No other prediction market in this hackathon can say that. Every other market le
 
 ## The number
 
-**15/15 chase attempts refused, $0.00 over the cap.** Plus: 7/7 integration tests green against live devnet, 9 live markets (including a commitment-vault launch), and by the Dec 3 chain read 70.5 USDC of guarded volume, 1.41 USDC of pm-AMM fees, 31 on-chain refusals in total. All of it re-derivable from the program and market addresses below.
+**15/15 chase attempts refused, $0.00 over the cap.** Plus: 7/7 integration tests green against live devnet, 9 live markets (including a commitment-vault launch), and by the Dec 3 chain read 70.5 USDC of guarded volume, 1.41 USDC of pm-AMM fees, 31 on-chain refusals in total. A refresh was attempted at filing on Dec 6; our devnet route was still down (network outage since Dec 3), so the Dec 3 read stands until the route returns — the demo page's traction board reads the same numbers live from chain either way. All of it re-derivable from the program and market addresses below.
 
 ## How it works
 
@@ -20,7 +20,7 @@ Three pieces, one chain path. Every trade is a pm-AMM swap. The guard prices not
 2. **The guard program** (`capmarkets`, Anchor, ours) has one job: refuse the trade that would breach a trader's daily cap.
    - `init_trader_cap`: the trader sets a daily cap in USDC. PDA `[b"cap", trader]` holds `daily_cap`, `spent_today`, `day` (UTC day), `trades`. A new UTC day resets the spend counter on the first trade.
    - `trade`: the client builds a pm-AMM swap with the SDK and passes its instruction data plus its accounts to the guard. The guard does not trust the client. It parses the swap data itself, checks the discriminator is the pm-AMM swap, requires a USDC-in direction (the spend is the loss if the position goes to zero), and requires the amount inside the swap to equal the declared amount. Only then does the cap check run, **before** the CPI. If the trade would breach the cap, the instruction fails with `CapExceeded` (6000) and zero funds move. Only after the swap succeeds is the spend recorded.
-3. **Frontend + agent + traction board** (ours). A static page reads the markets live from chain, shows each price, lets a Phantom user set a cap and trade through the guard, and has a "Try to breach my cap" button that sends the over-cap trade so you can watch the chain refuse it. The agent (`app/agent.cjs`) trades the same markets through the guard with its own cap, in three modes: `setup`, `play`, and `tilt`, the adversary eval above.
+3. **Frontend + agents + traction board** (ours). A static page reads the markets live from chain, shows each price, and trades through the guard in one tap: a burner wallet is created and funded in the browser (1,000 test USDC, no install), Phantom on devnet works too. Exact quotes show expected output, guaranteed minimum, and price impact before you sign, and a "Try to breach my cap" button sends the over-cap trade so you can watch the chain refuse it. The agent (`app/agent.cjs`) trades the same markets through the guard with its own cap, in three modes: `setup`, `play`, and `tilt`, the adversary eval above. A four-agent arena (`app/arena.cjs`: momentum, contrarian, value, tilt-2 churn adversary) is built with cap PDAs initialized on-chain for momentum and contrarian; its rounds run when guard v2 deploys (see below).
 
 **Who owns the safety decision:** deterministic code. The cap check in the guard's `trade` instruction (`require!(spent + amount <= cap, CapExceeded)`) refuses before any money moves. The trader, human or AI agent, only proposes. The refusal is on the record: a failed transaction with `CapExceeded` in its logs.
 
@@ -49,10 +49,17 @@ At 10-minute arbitrage the CPMM retains 4.68% and the dynamic pm-AMM 49.84%: sta
 | Will SOL close above $200 on Dec 5? | [`HzbWNWr3…vpVx`](https://explorer.solana.com/address/HzbWNWr3388Ji3HPgMfB5HrhtbDHQvSvzZC6NCv5vpVx?cluster=devnet) | Dec 5, 20:00 UTC, CoinGecko |
 | Will ETH close above $4,000 on Dec 5? | [`5x43G2qc…47uu`](https://explorer.solana.com/address/5x43G2qcnh7AW5Lg1LdgQKqRwK9uYCPExvMm4uDz47uu?cluster=devnet) | Dec 5, 20:00 UTC, CoinGecko |
 | Will CapMarkets submit before the Dec 5 deadline? | [`FEhh7F4K…1hZwu7gNsnkLE6wWtH7TFg`](https://explorer.solana.com/address/FEhh7F4KbAaZ5neXLh45NR1vfA1HbV5rig6hBYD3peJ1?cluster=devnet) | Dec 5, 21:00 UTC, hackathons.solana.com timestamp |
+| Will BTC close above $100,000 on Dec 7? | [`4vNqtGhp…aMVm`](https://explorer.solana.com/address/4vNqtGhpV4ftZrZvuCe2gXdWrad6xRnVJjn9MV7xaMVm?cluster=devnet) | Dec 7, 23:59 UTC, CoinGecko daily close |
+| Will SOL close above $200 on Dec 7? | [`HVXquGE6…CpoB`](https://explorer.solana.com/address/HVXquGE69eSfYP5WDeje3NKWzcXHgLe31miMthWnCpoB?cluster=devnet) | Dec 7, 20:00 UTC, CoinGecko |
+| Will ETH close above $4,000 on Dec 7? | [`GDGPVP6U…SqCp`](https://explorer.solana.com/address/GDGPVP6UjqDw5xMyq1ZYWcA4cpKpw31Nhs63it4ySqCp?cluster=devnet) | Dec 7, 20:00 UTC, CoinGecko |
+| Will SOL close above $220 on Dec 7? (commitment vault) | [`bNsmtvrj…5AD`](https://explorer.solana.com/address/bNsmtvrj96qeCm8AgMmQ3UcYMMf21HUkwD5xKhjR5AD?cluster=devnet) | Dec 7, 20:00 UTC, CoinGecko |
+| Will CapMarkets win a prize in this hackathon? | [`13dYqw19…mA87`](https://explorer.solana.com/address/13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87?cluster=devnet) | Dec 15, winners announcement |
 
-Seeded with 200 / 200 / 200 / 100 mock USDC at 50%. Resolution is by the creator against the named public source; the resolution transaction is public.
+Wave-1 markets seeded with 200 / 200 / 200 / 100 mock USDC at 50%. The SOL $220 market launched through a pm-AMM commitment vault (`GkmdVzP9nCH73gESqE2BSMdCw3iepoVmJm6WwBJVRdgg`): 3 committers committed 150 mUSDC before launch and became its LPs. The prize meta market seeded at 20%. Resolution is by the creator against the named public source; the resolution transaction is public.
 
-## Traction (devnet, read from chain, Dec 1)
+Wave-1 outcomes (decided Dec 5 on published price evidence, [`evidence/wave1-resolutions-2026-12-05.md`](evidence/wave1-resolutions-2026-12-05.md)): BTC Dec 4 closed $45,503, SOL Dec 5 ~$56, ETH Dec 5 ~$1,320 — all **NO**; the meta market resolves NO (first filing is Dec 6 under the corrected Dec 8 deadline). The on-chain resolve and claim transactions land when our devnet route returns (network outage since Dec 3), before the Dec 8 close.
+
+## Traction (devnet, read from chain, Dec 3)
 
 Counted by [`app/traction.cjs`](app/traction.cjs) from the guard program and market PDAs. The frontend shows the same numbers live.
 
@@ -60,11 +67,11 @@ Counted by [`app/traction.cjs`](app/traction.cjs) from the guard program and mar
 |---|---|
 | Traders through the guard | 4 |
 | Guarded trades landed | 18 |
-| On-chain refusals | 26 |
+| On-chain refusals | 31 |
 | Guarded volume | 70.5 USDC |
 | pm-AMM fees generated (2%) | 1.41 USDC |
 
-Honest read: this is early traction, mostly our own agent, test trader, and tilt trader. The markets stay open until Dec 4–5 and the numbers above are re-derived from chain at submission time, not typed in. Devnet play money, labelled as such everywhere. Real-money mainnet volume would be stronger; we had $0 to seed it, and the $1,000 bounty is an investment, not a grant, so spending real USDC to chase it would be the wrong trade.
+Honest read: this is early traction, mostly our own agent, test trader, and tilt trader. A refresh was attempted at filing on Dec 6 and our devnet route was still down (network outage since Dec 3), so the Dec 3 read stands until the route returns; the numbers are re-derived from chain, not typed in, and the demo page's board reads them live. Devnet play money, labelled as such everywhere. Real-money mainnet volume would be stronger; we had $0 to seed it, and the $1,000 bounty is an investment, not a grant, so spending real USDC to chase it would be the wrong trade.
 
 ## Tests: 7/7 green against live devnet
 
@@ -88,6 +95,9 @@ Day-rollover reset is not live-testable on devnet (no clock warp); it is the sam
 - Dec 1: raw pm-AMM lifecycle proven end to end (create, swap both ways, resolve, claim +9.35 mUSDC): resolve [`2qUDmBCp…`](https://explorer.solana.com/tx/2qUDmBCpcWmGkaJh3fhdEcNzey8Ve4EvWJW9pvyBQPXjAX4hKDNjNTRUA5UFHwpoXtuRbyVVFPAVS5X4C9oQ6GVZ?cluster=devnet), claim [`4ikxdxQv…`](https://explorer.solana.com/tx/4ikxdxQvcG3msAA6JpF4G3iqnAxZ7LsrDhU2bv21WSMbJ2oRSqc6GYx99tENRfweAPnU5zG8K5fUwXWZXBk4jczQ?cluster=devnet).
 - Dec 1: first guarded trade landed through the CPI; first over-cap refusal [`d81nfVyk…`](https://explorer.solana.com/tx/d81nfVykTR3QN9ewwN8GmNhCrF7wdKVNuwaUYfsc3grdXhjfxrLf4W8ZBsyvg8YKeZSjZCCmVxd22nCdVNdxhGJ?cluster=devnet) (`CapExceeded`, 6000).
 - Dec 1: integration tests 7/7 green. Tilt eval 15/15 refused, $0.00 over the cap. Four live markets created and seeded. Agent trading live (4 trades, 11.5 of its 25 USDC cap).
+- Dec 3: wave-2 markets created (BTC/SOL/ETH Dec 7, prize meta) and the SOL $220 market launched through a pm-AMM commitment vault (3 committers, 150 mUSDC). Frontend v2 live: one-tap burner wallet, exact quotes, sell UI. LVR appendix measured ([`docs/WHY-PM-AMM.md`](docs/WHY-PM-AMM.md)). Guard v2 (sell netting) built with its devnet test suite; arena cap PDAs initialized for momentum and contrarian. Traction read: 4 traders, 18 guarded trades, 31 refusals, 70.5 USDC volume, 1.41 USDC fees.
+- Dec 5: wave-1 resolution decisions published (all NO) with price evidence in [`evidence/wave1-resolutions-2026-12-05.md`](evidence/wave1-resolutions-2026-12-05.md); on-chain resolve+claim queued behind a network outage that froze our devnet route from Dec 3.
+- Dec 6: first submission filed (this README's state at filing); guard v2 deploy, arena rounds, and wave-1 on-chain resolutions land before the Dec 8 close when the route returns.
 
 ## What is real and what is not
 
@@ -95,12 +105,12 @@ Day-rollover reset is not live-testable on devnet (no clock warp); it is the sam
 |---|---|---|
 | Chain | Solana devnet; guard and pm-AMM programs live | Not mainnet; no real funds at risk |
 | Money | Mock USDC (faucet), real SPL transfers, real settlement math | Play money, $0 value |
-| Pricing | PREDICT pm-AMM swaps, SDK math prices | Frontend `minOutput` uses the SDK estimator with a 3% buffer; the exact-quote helper is the production path |
-| Cap | On-chain PDA, enforced before CPI, refusals on record | v1 guards USDC-in buys only; sells and YES↔NO swaps are not yet guarded (a sell cannot increase loss beyond the position, but the accounting is v2 work) |
+| Pricing | PREDICT pm-AMM swaps, SDK math prices | Frontend quotes are exact (accrual-aware SDK math, unit-checked in-page: sell inverts buy, round-trip 0.98²); `minOutput` carries a 1% slippage floor |
+| Cap | On-chain PDA, enforced before CPI, refusals on record | Live guard (v1) enforces USDC-in buys; guard v2 (sell netting: sells credit spend back at their guaranteed minimum, flips pass with amount verification) is built with its devnet test suite in the repo, deploy queued behind an SBPFv3 rebuild and the Dec 3–6 network outage — until it lands, a sell routed through the guard reverts `UnsupportedDirection` |
 | Resolution | Public resolution tx against a named public source | Centralized: creator resolves, no oracle, no dispute window. The pm-AMM is unaudited with a single-key upgrade authority; we inherit that and say so |
 | Traction | Real trades by real wallets on devnet, counted from chain | Early: mostly our agent and test wallets on Day 1; humans arrive via the live page Dec 3–5 |
 
-One weakness, quantified: the cap counts USDC spent, not mark-to-market loss. A trader who buys 25 USDC of YES that immediately drops to 20 has "spent" 25 against the cap but lost 5. That is the conservative direction (the cap binds earlier than true loss), and it matches how daily loss limits work on prop desks, but a v2 should net realized sells against the day's spend. Named here because judges will ask.
+One weakness, quantified: the live v1 cap counts USDC spent, not mark-to-market loss. A trader who buys 25 USDC of YES that immediately drops to 20 has "spent" 25 against the cap but lost 5. That is the conservative direction (the cap binds earlier than true loss), and it matches how daily loss limits work on prop desks. Guard v2 nets realized sells against the day's spend (crediting only the swap's guaranteed minimum output, so the cap still binds earlier than true loss, never later); its code and tests are in this repo and the upgrade lands before the Dec 8 close. Named here because judges will ask.
 
 ## Judging criteria, row by row
 
@@ -108,7 +118,7 @@ Sponsor bounty (Best use of the PREDICT pm-AMM), judged mostly on traction:
 
 | Criterion | Where it is satisfied |
 |---|---|
-| Real users | Traction board (live, from chain); Phantom trade path on the demo page; agent + tilt traders on-chain |
+| Real users | Traction board (live, from chain); one-tap burner + Phantom trade paths on the demo page; agent + tilt traders on-chain |
 | Trades | 18 guarded trades by Dec 3, each a real pm-AMM swap through the CPI; signatures in `evidence/` |
 | Volume | 70.5 USDC guarded volume by Dec 3, parsed from guard instructions by `app/traction.cjs` |
 | Fees on the pm-AMM | 1.41 USDC by Dec 3 (2% of USDC leg); grows with volume |
@@ -143,7 +153,7 @@ Devnet constants: pm-AMM `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`; mock US
 
 - `programs/capmarkets/` — Anchor guard program: `init_trader_cap`, `trade` (verify swap data, cap check before CPI, record spend after).
 - `app/` — Node proof and agent scripts: `spike-finish.cjs`, `guarded-trade.cjs`, `test-devnet.cjs`, `agent.cjs` (setup/play/tilt), `create-markets.cjs`, `resolve-claim.cjs`, `traction.cjs`.
-- `docs/index.html` — static frontend (GitHub Pages): live prices, cap panel, guarded trading via Phantom, breach button, traction board.
+- `docs/index.html` — static frontend (GitHub Pages): live prices, cap panel, one-tap burner + Phantom guarded trading, breach button, live traction board.
 - `evidence/` — dated JSON receipts: guarded trade, tests, tilt eval, traction, resolve/claim.
 
-Built by George Agbe ([@georgebuilding2](https://x.com/georgebuilding2)) for the Solana Perps & Prediction Markets hackathon, Dec 1–5, 2026. Devnet only, $0 spent.
+Built by George Agbe ([@georgebuilding2](https://x.com/georgebuilding2)) for the Solana Perps & Prediction Markets hackathon, Dec 1–8, 2026. Devnet only, $0 spent.
