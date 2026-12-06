@@ -132,6 +132,11 @@ async function main() {
   const spike = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(path.join(APP, "spike-keypair.json"), "utf8"))));
   const trader = Keypair.generate();
   const trader2 = Keypair.generate();
+  // Persist throwaway trader keys (overwritten each run) so
+  // sol-consolidate can recover their SOL if this run dies mid-suite.
+  // Fresh keypairs stay mandatory: test 1 asserts a virgin cap PDA.
+  fs.writeFileSync(path.join(APP, "test-trader-keypair.json"), JSON.stringify(Array.from(trader.secretKey)), { mode: 0o600 });
+  fs.writeFileSync(path.join(APP, "test-trader2-keypair.json"), JSON.stringify(Array.from(trader2.secretKey)), { mode: 0o600 });
   console.log("guard:", GUARD_ID.toBase58(), "trader:", trader.publicKey.toBase58(), "trader2:", trader2.publicKey.toBase58());
 
   // Fund both traders: SOL + mUSDC from spike.
@@ -146,8 +151,11 @@ async function main() {
     if (!r.ok) throw new Error("fund failed " + JSON.stringify(r.err));
     return { ata, sig: r.sig };
   }
-  const f1 = await fund(trader, 0.5, 100_000_000);
-  const f2 = await fund(trader2, 0.3, 20_000_000);
+  // 0.06 SOL each: cap rent + 2-3 ATA rents + ~15 tx fees need ~0.01;
+  // the old 0.5/0.3 stranded ~0.75 SOL in throwaway wallets and
+  // starved arena setup later in the same chain run.
+  const f1 = await fund(trader, 0.06, 100_000_000);
+  const f2 = await fund(trader2, 0.06, 20_000_000);
   const traderUsdcAta = f1.ata;
   const trader2UsdcAta = f2.ata;
   console.log("traders funded:", f1.sig, f2.sig);
@@ -326,6 +334,22 @@ async function main() {
   const out = path.join(ROOT, "evidence", `test-devnet-v2-${new Date().toISOString().slice(0, 10)}.json`);
   const tmp = out + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(evidence, null, 2)); fs.renameSync(tmp, out);
   console.log(`\n${passed}/${results.length} passed. evidence: ${out}`);
+  // Sweep leftover SOL + mUSDC back to spike for arena setup. Runs
+  // after evidence is written; a sweep failure never changes the
+  // suite verdict (consolidate recovers leftovers next run).
+  for (const [kp, ata] of [[trader, traderUsdcAta], [trader2, trader2UsdcAta]]) {
+    try {
+      const bal = await connection.getBalance(kp.publicKey);
+      const usdc = await tokenBal(connection, ata);
+      const tx = new Transaction();
+      if (usdc > 0) tx.add(createTransferInstruction(ata, spikeUsdcAta, kp.publicKey, usdc));
+      if (bal > 10000) tx.add(SystemProgram.transfer({ fromPubkey: kp.publicKey, toPubkey: spike.publicKey, lamports: bal - 10000 }));
+      if (tx.instructions.length) {
+        const r = await send(connection, tx, [kp]);
+        console.log("sweep", kp.publicKey.toBase58().slice(0, 8), "SOL", ((bal - 10000) / LAMPORTS_PER_SOL).toFixed(4), "mUSDC", usdc / 1e6, r.ok ? r.sig.slice(0, 8) : JSON.stringify(r.err));
+      }
+    } catch (e) { console.log("sweep failed (non-fatal):", String(e).slice(0, 160)); }
+  }
   if (passed !== results.length) process.exit(1);
 }
 

@@ -47,8 +47,9 @@ async function setup() {
     const usdc = await L.tokenBalance(connection, kp.publicKey, L.COLLATERAL_MINT);
     console.log(`  SOL ${(bal / L.LAMPORTS_PER_SOL).toFixed(3)} mUSDC ${usdc / 1e6}`);
     // mUSDC comes from the pm-AMM faucet (1,000/wallet); spike only
-    // tops up SOL for fees and any mUSDC shortfall below 100.
-    const solNeed = bal < 0.2 * L.LAMPORTS_PER_SOL ? 0.3 : 0;
+    // tops up SOL for fees and any mUSDC shortfall below 100. 0.15 SOL
+    // covers ATA rent for 9 markets + cap rent + fees with headroom.
+    const solNeed = bal < 0.1 * L.LAMPORTS_PER_SOL ? 0.15 : 0;
     const usdcNeed = usdc < 100_000_000 ? 300_000_000 : 0;
     if (solNeed || usdcNeed) {
       console.log(`  funding ${solNeed} SOL + ${usdcNeed / 1e6} mUSDC:`, await L.fundFromSpike(connection, spike, kp.publicKey, solNeed, usdcNeed));
@@ -58,8 +59,10 @@ async function setup() {
     const { capPda, sig } = await L.initCap(connection, GUARD_ID, kp, a.capMicro);
     console.log("  cap", capPda.toBase58(), "init sig:", sig);
     state.agents.push({ name: a.name, pubkey: kp.publicKey.toBase58(), capPda: capPda.toBase58(), capMicro: a.capMicro });
+    // Write incrementally so a mid-setup failure still leaves a usable
+    // state file for the agents that did initialize.
+    L.writeJsonAtomic(path.join(L.APP, "arena-state.json"), state);
   }
-  L.writeJsonAtomic(path.join(L.APP, "arena-state.json"), state);
   console.log("ARENA SETUP DONE");
 }
 
