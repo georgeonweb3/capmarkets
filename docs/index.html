@@ -113,7 +113,7 @@
         <button id="trade" class="big">Trade in one tap</button>
         <button id="breach" class="danger">Try to breach my cap</button>
       </div>
-      <p class="small">Selling returns cap room: when a sell lands, your spent-today drops by <b>at least the guaranteed minimum USDC</b> shown in the quote above (the guard credits that floor back to your cap, so the room you get back is never less than the minimum you were promised). Buys count against the cap before they execute; the trade that would pass your cap is refused by the chain and zero funds move.</p>
+      <p class="small">Buys count against the cap before they execute; the trade that would pass your cap is refused by the chain and zero funds move. Sell netting — a landed sell credits your spent-today back by <b>at least the guaranteed minimum USDC</b> in its quote — activates with guard v2, which is built and deploying this week; until it lands, the live guard enforces buys and refusals (the drain direction) and sells routed through the guard revert.</p>
       <div class="log" id="log" style="margin-top:12px">Ready.</div>
     </div>
   </div>
@@ -135,13 +135,13 @@
   <div class="section">
     <h2>How the guard works</h2>
     <div class="card">
-      <p class="small" style="margin-top:0">Deterministic code owns the safety decision; the trader (human or agent) only proposes. The guard's <code>trade</code> instruction parses the pm-AMM swap data itself, checks the discriminator, and requires the amount inside the swap to equal the declared amount, so a lying client cannot bypass the cap. For buys, the cap check runs <b>before</b> the CPI into the pm-AMM swap: if the trade would breach the daily cap, the instruction fails with <code>CapExceeded</code> (6000) and zero funds move. Sells are always allowed (they can only reduce the USDC at risk); after a sell lands, the guard credits your spent-today back by the swap's guaranteed minimum output, so selling returns at least that much cap room. Only after a swap succeeds is the accounting updated. Every refusal is a failed transaction on the permanent record.</p>
+      <p class="small" style="margin-top:0">Deterministic code owns the safety decision; the trader (human or agent) only proposes. The guard's <code>trade</code> instruction parses the pm-AMM swap data itself, checks the discriminator, and requires the amount inside the swap to equal the declared amount, so a lying client cannot bypass the cap. For buys, the cap check runs <b>before</b> the CPI into the pm-AMM swap: if the trade would breach the daily cap, the instruction fails with <code>CapExceeded</code> (6000) and zero funds move. In guard v2 (built, deploying this week) sells are always allowed — they can only reduce the USDC at risk — and after a sell lands the guard credits your spent-today back by the swap's guaranteed minimum output, so selling returns at least that much cap room; until v2 lands, the live guard enforces buys and sells through it revert UnsupportedDirection. Only after a swap succeeds is the accounting updated. Every refusal is a failed transaction on the permanent record.</p>
       <table>
         <tr><th>Layer</th><th>What is real</th><th>What is not</th></tr>
         <tr><td>Chain</td><td>Solana devnet, guard + pm-AMM programs deployed and live</td><td>Not mainnet; no real funds</td></tr>
         <tr><td>Money</td><td>Mock USDC from the pm-AMM faucet, real token transfers</td><td>Play money, $0 value</td></tr>
         <tr><td>Pricing</td><td>PREDICT pm-AMM (uniform-LVR, dynamic liquidity), real swaps</td><td>—</td></tr>
-        <tr><td>Cap</td><td>On-chain PDA per trader, enforced in the guard program: buys count against the cap, sells credit back at least their guaranteed minimum</td><td>—</td></tr>
+        <tr><td>Cap</td><td>On-chain PDA per trader, enforced in the guard program: buys count against the cap and over-cap buys are refused on-chain</td><td>Sell netting (sells credit back at least their guaranteed minimum) is guard v2 — built, deploying this week</td></tr>
         <tr><td>Wallet</td><td>Devnet test wallet generated in your browser (or your Phantom on devnet)</td><td>Test-wallet key lives in this browser's local storage; play money only</td></tr>
         <tr><td>Resolution</td><td>Public resolution transaction against a named public source</td><td>Centralized: the market creator resolves. No oracle yet. Stated plainly.</td></tr>
         <tr><td>Agent</td><td>Trades the live markets through the guard with its own cap</td><td>One agent wallet; traction is early</td></tr>
@@ -463,7 +463,7 @@ async function refreshCap() {
   const bar = $("capbar");
   bar.className = "bar" + (pct >= 100 ? " over" : "");
   bar.querySelector("div").style.width = pct + "%";
-  $("capmeta").textContent = `${capState.trades} guarded trades so far. ${fmt((capState.cap - spent) / 1e6)} USDC of cap room left today; the buy that would pass ${fmt(capState.cap / 1e6)} USDC gets refused by the chain. Selling returns cap room (at least the guaranteed minimum).`;
+  $("capmeta").textContent = `${capState.trades} guarded trades so far. ${fmt((capState.cap - spent) / 1e6)} USDC of cap room left today; the buy that would pass ${fmt(capState.cap / 1e6)} USDC gets refused by the chain.`;
   $("setcap").disabled = true;
   $("setcap").title = "Cap already set for this wallet";
 }
@@ -707,7 +707,7 @@ async function tradeOneTap() {
     if (!isSell && capState && capState.effectiveSpent + amountMicro > capState.cap) {
       log(`Heads up: this buy passes your remaining cap (${fmt((capState.cap - capState.effectiveSpent) / 1e6)} USDC left). The chain will refuse it — that refusal is the guard working.`, "warn");
     }
-    log(isSell ? "Selling through the guard (selling returns cap room)..." : "Trading through the guard...");
+    log(isSell ? "Selling through the guard..." : "Trading through the guard...");
     const r = await guardedTrade(marketPdaStr, direction, amountMicro);
     if (r.ok && isSell) log(`Sold. Cap room returned: at least ${fmt(r.minOut / 1e6, 4)} USDC (the guaranteed minimum the guard credited back).`, "ok");
     if (r.ok && !isSell) log("Trade landed through the guard.", "ok");
@@ -745,7 +745,7 @@ function updateQuote() {
   if (isSell) {
     box.innerHTML = `Sell <b>${fmt(amountMicro / 1e6, 4)} ${sideWord}</b> → receive ≈ <b>${fmt(q.outputMicro / 1e6, 4)} USDC</b> (guaranteed minimum <b>${fmt(minOut / 1e6, 4)} USDC</b> after 1% slippage floor; 2% pm-AMM fee ${fmt(q.feeMicro / 1e6, 4)} USDC included).<br>
     YES price ${(q.priceBefore * 100).toFixed(1)}% → ${(q.priceAfter * 100).toFixed(1)}% (impact ${impact}%).<br>
-    Cap room returned: <b>at least ${fmt(minOut / 1e6, 4)} USDC</b> — the guard credits your spent-today back by the guaranteed minimum when the sell lands.`;
+    With guard v2 (deploying this week), this sell returns <b>at least ${fmt(minOut / 1e6, 4)} USDC</b> of cap room — the guard credits your spent-today back by the guaranteed minimum when the sell lands. Until v2 lands, sells through the guard revert; buys and cap refusals are live.`;
   } else {
     box.innerHTML = `Spend <b>${fmt(amountMicro / 1e6, 4)} USDC</b> → receive ≈ <b>${fmt(q.outputMicro / 1e6, 4)} ${sideWord} tokens</b> (guaranteed minimum <b>${fmt(minOut / 1e6, 4)}</b> after 1% slippage floor; 2% pm-AMM fee ${fmt(q.feeMicro / 1e6, 4)} USDC included).<br>
     YES price ${(q.priceBefore * 100).toFixed(1)}% → ${(q.priceAfter * 100).toFixed(1)}% (impact ${impact}%).`;
