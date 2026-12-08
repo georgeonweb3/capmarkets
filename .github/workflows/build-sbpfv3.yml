@@ -1,0 +1,41 @@
+name: Build SBPFv3 guard
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-sbpfv3.yml"
+      - "programs/**"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Solana CLI
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Build SBPFv3
+        run: cargo-build-sbf --manifest-path programs/capmarkets/Cargo.toml --arch v3 --tools-version v1.57 --sbf-out-dir out
+      - name: Verify SBPF version and hash
+        run: |
+          ls -lh out/
+          python3 -c "import struct; d=open('out/capmarkets.so','rb').read(64); print('e_flags', hex(struct.unpack('<I', d[48:52])[0])); print('e_machine', struct.unpack('<H', d[18:20])[0])" | tee out/elf.txt
+          sha256sum out/capmarkets.so | tee out/sha256.txt
+          ! grep -q "e_flags 0x0$" out/elf.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capmarkets-sbpfv3
+          path: out/
+      - name: Commit artifact for connector retrieval
+        run: |
+          mkdir -p artifacts/sbpfv3
+          base64 -w 76 out/capmarkets.so > artifacts/sbpfv3/capmarkets.so.b64
+          cp out/sha256.txt out/elf.txt artifacts/sbpfv3/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add artifacts/sbpfv3/
+          git commit -m "SBPFv3 guard artifact (Actions build ${{ github.run_id }})"
+          git pull --rebase origin main
+          git push origin HEAD:main
