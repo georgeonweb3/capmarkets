@@ -1,0 +1,2 @@
+e_flags 0x3
+e_machine 247
