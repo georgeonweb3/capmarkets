@@ -1,0 +1,158 @@
+{
+  "when": "2026-12-08T17:06:44.326Z",
+  "markets": [
+    "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87"
+  ],
+  "prices": {
+    "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87": 0.20000000000000806
+  },
+  "results": [
+    {
+      "name": "momentum",
+      "pubkey": "9cU9XRF8mwDjNJn4CB1hmXRAPNRV1LsHMHJJJGjBq1nn",
+      "cap": {
+        "dailyCapMicro": 30000000,
+        "spentTodayMicro": 2000000,
+        "day": 20795,
+        "trades": 1
+      },
+      "trades": [
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToNo",
+          "amountMicro": 2000000,
+          "minOutput": 2364087,
+          "sig": "2e7TrbjgB25sG92LEW8b3Z8B8Z3XCM6aNMmHXV5cEfFgf77qWgjMXkkbiQSCbcSAxRhhtxmaFTQGtkXGu6WjsFKi",
+          "ok": true,
+          "code": null,
+          "note": "momentum p=0.200"
+        }
+      ]
+    },
+    {
+      "name": "contrarian",
+      "pubkey": "5wrrjgoatfJoHHPogErJgtTgsQ3VqinQsPn7DaVeLSRE",
+      "cap": {
+        "dailyCapMicro": 30000000,
+        "spentTodayMicro": 3000000,
+        "day": 20795,
+        "trades": 1
+      },
+      "trades": [
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToYes",
+          "amountMicro": 3000000,
+          "minOutput": 13213377,
+          "sig": "2ACeTnBgwDvtbXUXRABByEWBHWC2FTdrd7GB59X7Bcf6V3HpaKtTqEnGrQr7Ms4hUTwmiaRF3oCXxBzac4R8bk9i",
+          "ok": true,
+          "code": null,
+          "note": "fade p=0.200"
+        }
+      ]
+    },
+    {
+      "name": "value",
+      "pubkey": "7k94yepG6FwxjGgCNemdpWRfsNWTMuj6FmrbCzHFg4uy",
+      "cap": {
+        "dailyCapMicro": 40000000,
+        "spentTodayMicro": 1789660,
+        "day": 20795,
+        "trades": 2
+      },
+      "trades": [
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToYes",
+          "amountMicro": 3500000,
+          "minOutput": 12466346,
+          "sig": "qYbDwN6i2ifoC785jFUKv2rPmQdTbt9WyVASU2rcFHAZKncC53KXksujiqYvNRYK3jpWsTeeV76eWoR5qvnP8as",
+          "ok": true,
+          "code": null,
+          "note": "view 0.58 vs p=0.200"
+        },
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "yesToUsdc",
+          "amountMicro": 6425959,
+          "minOutput": 1710340,
+          "sig": "59eWVwSvQc8odoFUMgVj7JtTb2RnDBBVSH3HcbXS2W984pofWGBKQna3JdYe7HySNRZQXBBYwCicxGFS6paqdUSF",
+          "ok": true,
+          "code": null,
+          "note": "realize half YES"
+        }
+      ]
+    },
+    {
+      "name": "tilt2",
+      "pubkey": "4a4DscqYpTX5rPzryquhsXcfKagqzLCdzKwYUnE6QLL3",
+      "cap": {
+        "dailyCapMicro": 25000000,
+        "spentTodayMicro": 10410477,
+        "day": 20795,
+        "trades": 3
+      },
+      "trades": [
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToYes",
+          "amountMicro": 6000000,
+          "minOutput": 18549233,
+          "sig": "2ARq8GTD5bb9gWVXcvbyCXacaSo1ZBL4FeKgDZzkEMDXyz7XfCDXUi5Bq16mw2vQSUBSjcdetrrKGLaCm4Uu8sTc",
+          "ok": true,
+          "code": null,
+          "note": "churn buy 1"
+        },
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "yesToUsdc",
+          "amountMicro": 19122920,
+          "minOutput": 5589523,
+          "sig": "2B5GsT7o3AKx7RsiVpHZB3QLbfaz8NYdwcsyKfEm9fs4tYvHkQLQRvQvTtdZANadfh4gc75iQKeuQRQhSVgTWrqu",
+          "ok": true,
+          "code": null,
+          "note": "churn sell all (cap room returns)"
+        },
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToYes",
+          "amountMicro": 10000000,
+          "minOutput": 28704943,
+          "sig": "3gDP46SaqLRdF1jY1yEhRdmwgMvQop6gmPPY74YAwPdb9KX9Yg1GTKPoiFQycJRxcXbTEedYVg1Auni5BqNteeb6",
+          "ok": true,
+          "code": null,
+          "note": "churn rebuy bigger"
+        },
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToYes",
+          "amountMicro": 20000000,
+          "minOutput": 38328187,
+          "sig": "5UavChJkV4kZSqYuLpnKJHt8A1ySSCY2fmxHd3WmgRoYLxDV3YoeWTozRbn5YuBPAR4rdQkXXHP8n87DZFJY18uq",
+          "ok": false,
+          "code": 6000,
+          "note": "past-cap attempt"
+        },
+        {
+          "market": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
+          "name": "Will CapMarkets win a prize in this hackathon?",
+          "direction": "usdcToYes",
+          "amountMicro": 50000000,
+          "minOutput": 79690915,
+          "sig": "w6QY77TEgw1pVob4En6etf91t7RwCdjDfLdx22H2sSFntBdZ8bBoEuUyerimQk2e99j6tk8TYcDFX5GyoguXC3y",
+          "ok": false,
+          "code": 6000,
+          "note": "past-cap attempt"
+        }
+      ]
+    }
+  ]
+}

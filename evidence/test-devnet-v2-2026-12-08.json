@@ -1,0 +1,77 @@
+{
+  "when": "2026-12-08T17:04:43.809Z",
+  "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
+  "market": "7cWv8MvGwVERNifuC5atXGGwSPrV4EsivdA5KR3ydkvQ",
+  "trader": "AMdsssyqtkCkc7zAwoNuN2YbqxLcm66ksffUwPtRiMHF",
+  "trader2": "Gv6hCb5UYUyYdR7agNhnnt76HhkKAjb4VUCCUgfnUHb8",
+  "createSig": "4P9iHnn8P4qXAXmSSWkijHZsEW2F5LpbjLBBYCDGqgHrmyvxscTowZFnJ3hpCRLgCacBxQBJtL2GNcoqSvC1wi6C",
+  "sigs": {
+    "fund1": "5nkgWbrN7NyPBHGDJSMvrQy4CcfRoFxVqi3FaS82v3V7evSrm6aV4AFxaZ8Uh1ZVQCobr7fzmEWkQ7WhB1Tj8WqR",
+    "fund2": "3zoUnCxC1H848JupXhxnhqcAFTtbYGGpPr89qU6d9GMe2uEZthWXTtnCLvCjPgb3YqELUAmZ66UMh12rtEtSEfGJ",
+    "init": "47qftdzusy8BzTqPgUvduwQo1Aa4XCHBEzaoUE6h9DSbEGVbqHthc3dg8p5r7tkHr5BscNuBtFPrcvSAHcSU5o4n",
+    "buy8": "5KHWRk89ZdSySomxMpuXoGp9uuBSGFhAuVxhA9P6n7sgFAE4jimTNJVuEth377THeVLuCkGTxLD9FAnbvuv9Jy6y",
+    "sell": "5Jd4TSKWGHvnVf9TZtcUQTTmozNLHmrTvS6hNHnTbqRud6WsSnNuh3GL8xW59dhnEpJordeJe2uxQpnSowZXfSYi",
+    "buyBack": "4yW1MLEYdkbeeBuPRLWRQHWkgdrU5TYTARrZ5L5FeqkEHADwWNRwTxjwp6HjkE5A2Y8m1PEqQaeKHDEZCFq2mHJ4",
+    "overCap": "5yDGhUvy2x8ANsDpHr4tJWdhzrnanGL9LsV4P32J1cCnVTGhcY3gnkhM5se4vAYDdDvQKMG6dZbxoEsSzDTVxFc6",
+    "lyingSell": "4w5ZFHaDHDAtmFGB5uFN2MNTzaEqV6P3boiH54sJei42ATqFDMHApL9HPs1s9oFXXnsCVKAHf4XCNvABrhvJaEnr",
+    "flip": "2zmrxiMKptZCufXsL4A1RV8ssSeoByyDkGXKdvGnyGhA9BpUvr4vHxdkb6KMujVLsEWDUEDLrzGZ1HJrWXQS9N9F",
+    "trader2Init": "6HwQtyzVpnYZJKrqEyoTy5w9DKBKAbMZAmDnG7sp7FZvxwctiBUxAMc3kdJGGSBZ2PerbRjf7LpyhbtFCgQQY7e",
+    "trader2RawBuy": "3zqf9npzrDht72C5TJWUwZ5dL6hSLpsV1a1fudXWP2ezQ32AsdfyqJztZ5LcAjm2u4vKQHMecegrkHMhZwjPikZx",
+    "saturatingSell": "5ucRuKmEaC4Ztx6BwZG4Yk7hzmAmkz9HUeyjG8khN9hRMdoNFr9a2qCPQaxVq8efKXgF6VJ9DSQ6dD33shaE8GLP",
+    "badDirection": "x4BhomKcAYFcFumUG9jE9b3Dj8EaaC8CvHW83nCTEQFuskzpH8ycTBBn4bARzKwP6sK66h5bkC1DifH215dY8JZ"
+  },
+  "sell": {
+    "sellAmt": 7483003,
+    "minOutput": 1500000,
+    "proceeds": 3928913
+  },
+  "results": [
+    {
+      "name": "1 init cap",
+      "pass": true,
+      "detail": "{\"dailyCapMicro\":10000000,\"spentTodayMicro\":0,\"day\":20795,\"trades\":0}"
+    },
+    {
+      "name": "2 buy 8 lands + spend recorded",
+      "pass": true,
+      "detail": "spent=8000000 yes=14966007 sig=5KHWRk89ZdSySomxMpuXoGp9uuBSGFhAuVxhA9P6n7sgFAE4jimTNJVuEth377THeVLuCkGTxLD9FAnbvuv9Jy6y"
+    },
+    {
+      "name": "3 sell credits exactly min_output",
+      "pass": true,
+      "detail": "spent=6500000 expected=6500000 proceeds=3928913 yes 14966007->7483004 sig=5Jd4TSKWGHvnVf9TZtcUQTTmozNLHmrTvS6hNHnTbqRud6WsSnNuh3GL8xW59dhnEpJordeJe2uxQpnSowZXfSYi"
+    },
+    {
+      "name": "4 buy back to cap lands",
+      "pass": true,
+      "detail": "buyBack=3500000 spent=10000000 sig=4yW1MLEYdkbeeBuPRLWRQHWkgdrU5TYTARrZ5L5FeqkEHADwWNRwTxjwp6HjkE5A2Y8m1PEqQaeKHDEZCFq2mHJ4"
+    },
+    {
+      "name": "5 over-cap refused CapExceeded, zero funds move",
+      "pass": true,
+      "detail": "code=6000 spent=10000000 usdc 92428913->92428913 yes 13905250->13905250 sig=5yDGhUvy2x8ANsDpHr4tJWdhzrnanGL9LsV4P32J1cCnVTGhcY3gnkhM5se4vAYDdDvQKMG6dZbxoEsSzDTVxFc6"
+    },
+    {
+      "name": "6 lying sell refused AmountMismatch",
+      "pass": true,
+      "detail": "code=6003 spent=10000000 yes 13905250->13905250 sig=4w5ZFHaDHDAtmFGB5uFN2MNTzaEqV6P3boiH54sJei42ATqFDMHApL9HPs1s9oFXXnsCVKAHf4XCNvABrhvJaEnr"
+    },
+    {
+      "name": "7 YesToNo flip allowed, spent unchanged",
+      "pass": true,
+      "detail": "spent=10000000 trades=4 no 0->2323460 yes 13905250->11905250 sig=2zmrxiMKptZCufXsL4A1RV8ssSeoByyDkGXKdvGnyGhA9BpUvr4vHxdkb6KMujVLsEWDUEDLrzGZ1HJrWXQS9N9F"
+    },
+    {
+      "name": "8 sell at spent=0 saturates at 0",
+      "pass": true,
+      "detail": "pre spent=0 yes=3654328 post spent=0 trades=1 proceeds=965626 sig=5ucRuKmEaC4Ztx6BwZG4Yk7hzmAmkz9HUeyjG8khN9hRMdoNFr9a2qCPQaxVq8efKXgF6VJ9DSQ6dD33shaE8GLP"
+    },
+    {
+      "name": "9 direction >5 refused UnsupportedDirection",
+      "pass": true,
+      "detail": "code=6002 sig=x4BhomKcAYFcFumUG9jE9b3Dj8EaaC8CvHW83nCTEQFuskzpH8ycTBBn4bARzKwP6sK66h5bkC1DifH215dY8JZ"
+    }
+  ],
+  "passed": 9,
+  "total": 9
+}

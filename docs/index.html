@@ -194,7 +194,10 @@ const MARKETS = [
 // read from each agent's guard TraderCap PDA; missing accounts render
 // as "no cap yet" instead of failing the board.
 const ARENA_AGENTS = [
-
+  { name: "momentum", pubkey: "9cU9XRF8mwDjNJn4CB1hmXRAPNRV1LsHMHJJJGjBq1nn" },
+  { name: "contrarian", pubkey: "5wrrjgoatfJoHHPogErJgtTgsQ3VqinQsPn7DaVeLSRE" },
+  { name: "value", pubkey: "7k94yepG6FwxjGgCNemdpWRfsNWTMuj6FmrbCzHFg4uy" },
+  { name: "tilt2", pubkey: "4a4DscqYpTX5rPzryquhsXcfKagqzLCdzKwYUnE6QLL3" },
 ];
 
 const connection = new Connection(RPC, "confirmed");

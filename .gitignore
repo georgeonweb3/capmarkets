@@ -22,3 +22,5 @@ demo-v2/seg/
 demo-v2/vo/
 demo-v2/qa/
 demo-v2/video-only.mp4
+
+app/.relay/

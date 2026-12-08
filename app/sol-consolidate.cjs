@@ -10,7 +10,7 @@ const { Connection, SystemProgram, Transaction, LAMPORTS_PER_SOL } = require("@s
 const L = require("./lib.cjs");
 
 async function main() {
-  const connection = new Connection(L.RPC, "confirmed"); L.patchConfirm(connection);
+  const connection = L.makeConnection("confirmed"); L.patchConfirm(connection);
   const spike = L.loadKeypair("spike-keypair.json");
   // Per-wallet keep: arena wallets keep 0.05 (setup tops them up),
   // agent/tilt keep 0.02 (fees only), throwaway test traders keep

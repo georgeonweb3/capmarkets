@@ -35,7 +35,7 @@ function openMarkets() {
 }
 
 async function setup() {
-  const connection = new Connection(L.RPC, "confirmed"); L.patchConfirm(connection);
+  const connection = L.makeConnection("confirmed"); L.patchConfirm(connection);
   const GUARD_ID = L.guardId();
   const spike = L.loadKeypair("spike-keypair.json");
   const ms = openMarkets();
@@ -124,7 +124,7 @@ async function agentRound(connection, GUARD_ID, agent, ms, prices) {
 }
 
 async function round() {
-  const connection = new Connection(L.RPC, "confirmed"); L.patchConfirm(connection);
+  const connection = L.makeConnection("confirmed"); L.patchConfirm(connection);
   const GUARD_ID = L.guardId();
   const ms = openMarkets();
   if (!ms.length) { console.log("no open markets"); return; }

@@ -17,13 +17,30 @@ const RPC = "https://api.devnet.solana.com";
 const PM_AMM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
 const SWAP_DISC = Buffer.from([248, 198, 158, 145, 225, 117, 135, 200]);
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Retry a single RPC read through gateway flickers / 429s. */
+async function withRetry(fn, label) {
+  let lastErr;
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    try { return await fn(); }
+    catch (e) {
+      lastErr = e;
+      console.log(`rpc retry ${label} attempt ${attempt}: ${String(e.message || e).slice(0, 100)}`);
+      await sleep(Math.min(3000 * attempt, 20000));
+    }
+  }
+  throw lastErr;
+}
+
 function guardId() {
   const toml = fs.readFileSync(path.join(ROOT, "Anchor.toml"), "utf8");
   return new PublicKey(toml.match(/capmarkets\s*=\s*"([^"]+)"/)[1]);
 }
 
 async function main() {
-  const connection = new Connection(RPC, "confirmed");
+  const connection = process.env.CAP_RELAY === "1"
+    ? require("./relay/mailbox.cjs").makeRelayConnection("confirmed")
+    : new Connection(RPC, "confirmed");
   const GUARD_ID = guardId();
   const { markets } = JSON.parse(fs.readFileSync(path.join(APP, "markets.json"), "utf8"));
 
@@ -33,10 +50,14 @@ async function main() {
   let totalBuys = 0, totalSells = 0, totalTokenSwaps = 0;
 
   // Guard-wide: parse every guard trade instruction.
-  const guardSigs = await connection.getSignaturesForAddress(GUARD_ID, { limit: 500 });
+  const guardSigs = await withRetry(() => connection.getSignaturesForAddress(GUARD_ID, { limit: 500 }), "guardSigs");
+  console.log(`guard sigs: ${guardSigs.length}`);
   const guardTrades = [];
+  let txIdx = 0;
   for (const s of guardSigs) {
-    const tx = await connection.getTransaction(s.signature, { maxSupportedTransactionVersion: 0 });
+    txIdx++;
+    const tx = await withRetry(() => connection.getTransaction(s.signature, { maxSupportedTransactionVersion: 0 }), `tx ${txIdx}/${guardSigs.length}`);
+    await sleep(250);
     if (!tx) continue;
     const keys = tx.transaction.message.staticAccountKeys;
     const payer = keys[0].toBase58();
@@ -61,7 +82,7 @@ async function main() {
   }
 
   for (const m of markets) {
-    const sigs = await connection.getSignaturesForAddress(new PublicKey(m.marketPda), { limit: 500 });
+    const sigs = await withRetry(() => connection.getSignaturesForAddress(new PublicKey(m.marketPda), { limit: 500 }), `marketSigs ${m.name}`);
     const ok = sigs.filter((s) => !s.err);
     const mine = guardTrades.filter((t) => t.market === m.marketPda);
     perMarket.push({

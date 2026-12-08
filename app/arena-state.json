@@ -1,0 +1,28 @@
+{
+  "agents": [
+    {
+      "name": "momentum",
+      "pubkey": "9cU9XRF8mwDjNJn4CB1hmXRAPNRV1LsHMHJJJGjBq1nn",
+      "capPda": "9u3QztMmBZQrgUEXDvmoqakfbiE3AUmeSAN4CDs9LR2y",
+      "capMicro": 30000000
+    },
+    {
+      "name": "contrarian",
+      "pubkey": "5wrrjgoatfJoHHPogErJgtTgsQ3VqinQsPn7DaVeLSRE",
+      "capPda": "DpEzkeNxmigcv4PMGCtxyf1YU2MPMpnxMeL18bQFZJ7N",
+      "capMicro": 30000000
+    },
+    {
+      "name": "value",
+      "pubkey": "7k94yepG6FwxjGgCNemdpWRfsNWTMuj6FmrbCzHFg4uy",
+      "capPda": "294w8S1yFK9a7i8o7iv2JW4ABxxyy7R5YAhbmmhQ1ue2",
+      "capMicro": 40000000
+    },
+    {
+      "name": "tilt2",
+      "pubkey": "4a4DscqYpTX5rPzryquhsXcfKagqzLCdzKwYUnE6QLL3",
+      "capPda": "Dnx9N7wJud3sRwGWxUt1xGWYw3ZR9ZtJXEnaqFzpjeaY",
+      "capMicro": 25000000
+    }
+  ]
+}

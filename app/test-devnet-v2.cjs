@@ -110,7 +110,9 @@ async function tokenBal(connection, ata) {
 }
 
 async function main() {
-  const connection = new Connection(RPC, "confirmed");
+  const connection = process.env.CAP_RELAY === "1"
+    ? require("./relay/mailbox.cjs").makeRelayConnection("confirmed")
+    : new Connection(RPC, "confirmed");
   // HTTP-polling confirmation: WS subscriptions die through this VM's proxy,
   // and the SDK's send.* path confirms via connection.confirmTransaction.
   connection.confirmTransaction = async (strategy) => {

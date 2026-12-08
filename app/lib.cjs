@@ -27,6 +27,13 @@ const TRADE_DISC = Buffer.from([178, 144, 26, 216, 241, 187, 206, 130]);
 const INIT_CAP_DISC = Buffer.from([128, 251, 27, 230, 10, 155, 68, 241]);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Direct devnet connection, or the mailbox relay when CAP_RELAY=1
+ * (shell egress down; see app/relay/). Same scripts either way. */
+function makeConnection(commitment = "confirmed") {
+  if (process.env.CAP_RELAY === "1") return require("./relay/mailbox.cjs").makeRelayConnection(commitment);
+  return new Connection(RPC, commitment);
+}
+
 function patchConfirm(connection) {
   connection.confirmTransaction = async (strategy) => {
     const sig = typeof strategy === "string" ? strategy : strategy.signature;
@@ -273,7 +280,7 @@ async function tokenBalance(connection, owner, mint) {
 
 module.exports = {
   APP, ROOT, RPC, COLLATERAL_MINT, PM_AMM_ID, LAMPORTS_PER_SOL,
-  patchConfirm, send, u64le, customCode, decodeCap,
+  makeConnection, patchConfirm, send, u64le, customCode, decodeCap,
   loadOrCreateKeypair, loadKeypair, guardId, guardV2Live, makeClient, readMarkets, writeJsonAtomic,
   marketState, quoteBuy, quoteSell, ensureAtas, initCap, readCap, guardedTrade,
   fundFromSpike, tokenBalance, sleep,
