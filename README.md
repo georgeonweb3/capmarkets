@@ -10,7 +10,7 @@ No other prediction market in this hackathon can say that. Every other market le
 
 ## The number
 
-**15/15 chase attempts refused, $0.00 over the cap.** Plus: 7/7 v1 and 9/9 v2 integration tests green against live devnet, 9 live markets (including a commitment-vault launch), guard v2 (sell netting) live since Dec 8, a four-agent arena round landed Dec 8 (7 guarded trades, 2 past-cap attempts refused, no agent over cap), and by the Dec 8 chain read 115.8 USDC of guarded volume, 2.32 USDC of pm-AMM fees, 36 on-chain refusals in total across 30 guarded trades by 10 traders. All of it re-derivable from the program and market addresses below; evidence JSONs are in [`evidence/`](evidence/).
+**15/15 chase attempts refused, $0.00 over the cap.** Plus: 7/7 v1 and 9/9 v2 integration tests green against live devnet, 9 live markets (including a commitment-vault launch), guard v2 (sell netting) live since Dec 8, a four-agent arena round landed Dec 8 (7 guarded trades, 2 past-cap attempts refused, no agent over cap), and by the Dec 8 chain read 170.3 USDC of guarded volume, 3.41 USDC of pm-AMM fees, 41 on-chain refusals in total across 42 guarded trades by 12 traders. All of it re-derivable from the program and market addresses below; evidence JSONs are in [`evidence/`](evidence/).
 
 ## How it works
 
@@ -57,7 +57,7 @@ At 10-minute arbitrage the CPMM retains 4.68% and the dynamic pm-AMM 49.84%: sta
 
 Wave-1 markets seeded with 200 / 200 / 200 / 100 mock USDC at 50%. The SOL $220 market launched through a pm-AMM commitment vault (`GkmdVzP9nCH73gESqE2BSMdCw3iepoVmJm6WwBJVRdgg`): 3 committers committed 150 mUSDC before launch and became its LPs. The prize meta market seeded at 20%. Resolution is by the creator against the named public source; the resolution transaction is public.
 
-Wave-1 outcomes (decided Dec 5 on published price evidence, [`evidence/wave1-resolutions-2026-12-05.md`](evidence/wave1-resolutions-2026-12-05.md)): BTC Dec 4 closed $45,503, SOL Dec 5 ~$56, ETH Dec 5 ~$1,320 — all **NO**; the meta market resolves NO (first filing is Dec 6 under the corrected Dec 8 deadline). The on-chain resolve and claim transactions land when our devnet route returns (network outage since Dec 3), before the Dec 8 close.
+Wave-1 outcomes (decided Dec 5 on published price evidence, [`evidence/wave1-resolutions-2026-12-05.md`](evidence/wave1-resolutions-2026-12-05.md)): BTC Dec 4 closed $45,503, SOL Dec 5 ~$56, ETH Dec 5 ~$1,320 — all **NO**; the meta market resolves NO (first filing is Dec 6 under the corrected Dec 8 deadline). The on-chain resolve and claim transactions for these markets are still queued behind devnet access and land after filing; the outcomes are fixed by the published closes either way.
 
 ## Traction (devnet, read from chain, Dec 8)
 
@@ -65,11 +65,11 @@ Counted by [`app/traction.cjs`](app/traction.cjs) from the guard program and mar
 
 | Metric | Dec 8 |
 |---|---|
-| Traders through the guard | 10 |
-| Guarded trades landed | 30 (25 buys, 4 sells, 1 token swap) |
-| On-chain refusals | 36 |
-| Guarded volume | 115.8 USDC |
-| pm-AMM fees generated (2%) | 2.32 USDC |
+| Traders through the guard | 12 |
+| Guarded trades landed | 42 (32 buys, 8 sells, 2 token swaps) |
+| On-chain refusals | 41 |
+| Guarded volume | 170.3 USDC |
+| pm-AMM fees generated (2%) | 3.41 USDC |
 
 Honest read: this is early traction, mostly our own agents, test traders, and tilt traders, now including the four-agent arena. The numbers are re-derived from chain, not typed in, and the demo page's board reads them live. Devnet play money, labelled as such everywhere. Real-money mainnet volume would be stronger; we had $0 to seed it, and the $1,000 bounty is an investment, not a grant, so spending real USDC to chase it would be the wrong trade.
 
@@ -102,7 +102,7 @@ Guard v2 (sell netting) went live Dec 8 via an SBPFv3 upgrade ([`2CckpUTi…`](h
 - Dec 3: wave-2 markets created (BTC/SOL/ETH Dec 7, prize meta) and the SOL $220 market launched through a pm-AMM commitment vault (3 committers, 150 mUSDC). Frontend v2 live: one-tap burner wallet, exact quotes, sell UI. LVR appendix measured ([`docs/WHY-PM-AMM.md`](docs/WHY-PM-AMM.md)). Guard v2 (sell netting) built with its devnet test suite; arena cap PDAs initialized for momentum and contrarian. Traction read: 4 traders, 18 guarded trades, 31 refusals, 70.5 USDC volume, 1.41 USDC fees.
 - Dec 5: wave-1 resolution decisions published (all NO) with price evidence in [`evidence/wave1-resolutions-2026-12-05.md`](evidence/wave1-resolutions-2026-12-05.md); on-chain resolve+claim queued behind a network outage that froze our devnet route from Dec 3.
 - Dec 6: first submission filed (this README's state at filing); guard v2 deploy, arena rounds, and wave-1 on-chain resolutions land before the Dec 8 close when the route returns.
-- Dec 8: guard v2 live on devnet (SBPFv3 upgrade [`2CckpUTi…`](https://explorer.solana.com/tx/2CckpUTinJVqwkrYqG1xbyf9uzRC1ss5eK2susj3TsJh3qSySZaRT59YoHRykcP7zNSrkVvJUk6s7GE1jTki4XVP?cluster=devnet), programdata slot 530891274). v2 tests 9/9 green. Arena round 1 landed: 7 guarded trades, tilt-2's 20 and 50 USDC past-cap attempts refused, no agent over cap (momentum spent 2/30, contrarian 3/30, value 1.79/40, tilt2 10.41/25). Traction read: 10 traders, 30 guarded trades, 36 refusals, 115.8 USDC volume, 2.32 USDC fees.
+- Dec 8: guard v2 live on devnet (SBPFv3 upgrade [`2CckpUTi…`](https://explorer.solana.com/tx/2CckpUTinJVqwkrYqG1xbyf9uzRC1ss5eK2susj3TsJh3qSySZaRT59YoHRykcP7zNSrkVvJUk6s7GE1jTki4XVP?cluster=devnet), programdata slot 530891274). v2 tests 9/9 green. Arena round 1 landed: 7 guarded trades, tilt-2's 20 and 50 USDC past-cap attempts refused, no agent over cap (momentum spent 4/30, contrarian 4.5/30, value 2.36/40, tilt2 11.34/25). Traction read: 12 traders, 42 guarded trades, 41 refusals, 170.3 USDC volume, 3.41 USDC fees.
 
 ## What is real and what is not
 
@@ -124,9 +124,9 @@ Sponsor bounty (Best use of the PREDICT pm-AMM), judged mostly on traction:
 | Criterion | Where it is satisfied |
 |---|---|
 | Real users | Traction board (live, from chain); one-tap burner + Phantom trade paths on the demo page; agent + tilt traders on-chain |
-| Trades | 30 guarded trades by Dec 8 (25 buys, 4 sells, 1 token swap), each a real pm-AMM swap through the CPI; signatures in `evidence/` |
-| Volume | 115.8 USDC guarded volume by Dec 8, parsed from guard instructions by `app/traction.cjs` |
-| Fees on the pm-AMM | 2.32 USDC by Dec 8 (2% of USDC leg); grows with volume |
+| Trades | 42 guarded trades by Dec 8 (32 buys, 8 sells, 2 token swaps), each a real pm-AMM swap through the CPI; signatures in `evidence/` |
+| Volume | 170.3 USDC guarded volume by Dec 8, parsed from guard instructions by `app/traction.cjs` |
+| Fees on the pm-AMM | 3.41 USDC by Dec 8 (2% of USDC leg); grows with volume |
 | pm-AMM as core, not a side feature | Every trade is a pm-AMM swap; creation, pricing, settlement, claims all pm-AMM; "Why the pm-AMM" above |
 | Working code + public repo | This repo; guard deployed; `node app/test-devnet.cjs` reproduces the proof |
 | Short demo | Demo video + live page with the breach button |

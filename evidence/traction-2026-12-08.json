@@ -1,17 +1,17 @@
 {
-  "when": "2026-12-08T17:13:26.148Z",
+  "when": "2026-12-08T18:15:21.068Z",
   "cluster": "devnet",
   "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
   "totals": {
-    "traders": 10,
-    "guardedTrades": 30,
-    "buys": 25,
-    "sells": 4,
-    "tokenSwaps": 1,
-    "refusals": 36,
-    "guardedVolumeMicro": 115799863,
-    "guardedVolumeUsdc": 115.799863,
-    "pmAmmFeesUsdc": 2.31599726,
+    "traders": 12,
+    "guardedTrades": 42,
+    "buys": 32,
+    "sells": 8,
+    "tokenSwaps": 2,
+    "refusals": 41,
+    "guardedVolumeMicro": 170306942,
+    "guardedVolumeUsdc": 170.306942,
+    "pmAmmFeesUsdc": 3.40613884,
     "volumeNote": "USDC-leg volume: buys at amount_in, sells at min_output floor (actual proceeds >= floor), token swaps excluded (fee-free). Fees = 2% of USDC legs, a floor estimate."
   },
   "perMarket": [
@@ -81,10 +81,10 @@
     {
       "name": "Will CapMarkets win a prize in this hackathon?",
       "marketPda": "13dYqw192U6NuzMvNEzvELoEHg8D8dSL5UxdXNoDmA87",
-      "transactions": 8,
-      "guardedTrades": 7,
-      "refusals": 3,
-      "guardedVolumeMicro": 31799863,
+      "transactions": 15,
+      "guardedTrades": 14,
+      "refusals": 5,
+      "guardedVolumeMicro": 72806942,
       "traders": 4
     },
     {

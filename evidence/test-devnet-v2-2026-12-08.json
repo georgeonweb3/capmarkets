@@ -1,29 +1,29 @@
 {
-  "when": "2026-12-08T17:04:43.809Z",
+  "when": "2026-12-08T17:53:32.617Z",
   "guard": "HR9sZXtz79RFHfGw4XmfK2y8DW597UNr4dqAx3ohtuVN",
-  "market": "7cWv8MvGwVERNifuC5atXGGwSPrV4EsivdA5KR3ydkvQ",
-  "trader": "AMdsssyqtkCkc7zAwoNuN2YbqxLcm66ksffUwPtRiMHF",
-  "trader2": "Gv6hCb5UYUyYdR7agNhnnt76HhkKAjb4VUCCUgfnUHb8",
-  "createSig": "4P9iHnn8P4qXAXmSSWkijHZsEW2F5LpbjLBBYCDGqgHrmyvxscTowZFnJ3hpCRLgCacBxQBJtL2GNcoqSvC1wi6C",
+  "market": "3FZWNwK4ZfSoHA8WLmDCMJLx7HutniXy6nVaNrKCAzDA",
+  "trader": "G5fu6ZmRWeRnSNF95XqX1XM1DGtAQu39NPaGmfxjqitT",
+  "trader2": "4H1g6mJAZr5dQbR6Du5zxAbA2oEsZ1bYrW3uJGM1sg6k",
+  "createSig": "5FvVWmomUaT4c5T3w2tw2oSwLcLzrsJ98Npb2Lk5p5LXiFPFQ9NERn8FUXHY7QVPbkM8oqLTpiRp2H4dbHyZucup",
   "sigs": {
-    "fund1": "5nkgWbrN7NyPBHGDJSMvrQy4CcfRoFxVqi3FaS82v3V7evSrm6aV4AFxaZ8Uh1ZVQCobr7fzmEWkQ7WhB1Tj8WqR",
-    "fund2": "3zoUnCxC1H848JupXhxnhqcAFTtbYGGpPr89qU6d9GMe2uEZthWXTtnCLvCjPgb3YqELUAmZ66UMh12rtEtSEfGJ",
-    "init": "47qftdzusy8BzTqPgUvduwQo1Aa4XCHBEzaoUE6h9DSbEGVbqHthc3dg8p5r7tkHr5BscNuBtFPrcvSAHcSU5o4n",
-    "buy8": "5KHWRk89ZdSySomxMpuXoGp9uuBSGFhAuVxhA9P6n7sgFAE4jimTNJVuEth377THeVLuCkGTxLD9FAnbvuv9Jy6y",
-    "sell": "5Jd4TSKWGHvnVf9TZtcUQTTmozNLHmrTvS6hNHnTbqRud6WsSnNuh3GL8xW59dhnEpJordeJe2uxQpnSowZXfSYi",
-    "buyBack": "4yW1MLEYdkbeeBuPRLWRQHWkgdrU5TYTARrZ5L5FeqkEHADwWNRwTxjwp6HjkE5A2Y8m1PEqQaeKHDEZCFq2mHJ4",
-    "overCap": "5yDGhUvy2x8ANsDpHr4tJWdhzrnanGL9LsV4P32J1cCnVTGhcY3gnkhM5se4vAYDdDvQKMG6dZbxoEsSzDTVxFc6",
-    "lyingSell": "4w5ZFHaDHDAtmFGB5uFN2MNTzaEqV6P3boiH54sJei42ATqFDMHApL9HPs1s9oFXXnsCVKAHf4XCNvABrhvJaEnr",
-    "flip": "2zmrxiMKptZCufXsL4A1RV8ssSeoByyDkGXKdvGnyGhA9BpUvr4vHxdkb6KMujVLsEWDUEDLrzGZ1HJrWXQS9N9F",
-    "trader2Init": "6HwQtyzVpnYZJKrqEyoTy5w9DKBKAbMZAmDnG7sp7FZvxwctiBUxAMc3kdJGGSBZ2PerbRjf7LpyhbtFCgQQY7e",
-    "trader2RawBuy": "3zqf9npzrDht72C5TJWUwZ5dL6hSLpsV1a1fudXWP2ezQ32AsdfyqJztZ5LcAjm2u4vKQHMecegrkHMhZwjPikZx",
-    "saturatingSell": "5ucRuKmEaC4Ztx6BwZG4Yk7hzmAmkz9HUeyjG8khN9hRMdoNFr9a2qCPQaxVq8efKXgF6VJ9DSQ6dD33shaE8GLP",
-    "badDirection": "x4BhomKcAYFcFumUG9jE9b3Dj8EaaC8CvHW83nCTEQFuskzpH8ycTBBn4bARzKwP6sK66h5bkC1DifH215dY8JZ"
+    "fund1": "571BQ5xzgckhZNZwe8mCf6A5TajMRjKXYAHGgRmRaQiqkBak7rkqqkERaze4NJX2YATjgA4KqCmJQm3idxaGBQ9N",
+    "fund2": "4F6ePPrukXocaa2sfGQSXKdvkt3cNfKq1k7BkQv8smN8F7dSubRH28bMURPr1W8UKGsZPrBGNHvz4GoLFUEokMWm",
+    "init": "29eaG12WXVGnY99nqx16Dv6itpuNVh25E3nWhTe4jCdHztGRqFgmHWXHL7a2s7mn7dc1dqSnYJucLLV6myjaXqUh",
+    "buy8": "366bASq4SqpGf3F8X2nCNCWJctNU2Ldwzjo9r2hRxxUGJ6Dks9eA9RdMZnDNwKx5Ca4wiEqHQ2rK8JoLJNznBHcU",
+    "sell": "4RLc8zNEhyUX2rbTCL2G5gayqqPrfEHo9S95sTy273xhDGnL4hEwfcxW6QNuL17FRbpXrTPK7hfwdi9UfwqSvE99",
+    "buyBack": "2e22iR6tpNCidbmw1Sxinao81CPKxTxkMKa9nbpgTuhN8MU2KbSKKpdfZajzAnZy3yu8AArVcv2k4wZmku2rtKL8",
+    "overCap": "4B4rKYmaHEJaKdjHcwPAehBPJR2FTje2N3o8ABBR4CLsWCFUcTYeeVW6zcQ8Qxkih5XBdxgxdr8C8aKhHcCTHy79",
+    "lyingSell": "3zmCyG9kGrp5pMf4f5iWbqGQKNrUW31N9arshXFFrCJLXPG7wfTqbkid9Hr2mgwfGknEd9Kut5xPSt781cvQNGrz",
+    "flip": "3mDGGB3SThfMSRM5wABqG7ekX9RPVTu2hGFyrQrd8zAhsFjdeFyRcXgMdoS3y3L2NogwWH8jAEvZRnpnS5GYeksQ",
+    "trader2Init": "4xR8ELo3iBmsfAJz8o7y9Jimd8TTsbSeYpK71gzN2wwnzpM2ZVxdd6CMoLKcPKfxUaTSfHUiBqfSuQBxb4rmmbnB",
+    "trader2RawBuy": "43svGYChd8uD2yPzV3BnZsbt5tUvvADmSzxen6pescWfFMxxu9cXzdNnx4j7MMrRbA3y2P4TRT9eRjnqps2oVRpW",
+    "saturatingSell": "2FjoDM4U5tCZ9AyDpJY7WrPvw6PLcyNPei2LAqzhB27HKpS3o9vYCZi4ADNXvMwf6bNSkBnybEiB3kNLGk4stbv1",
+    "badDirection": "3ZFEPvWmJKXqnLwJ7sppxKsLL22664tJpmgLmNF1hH7kvdkRULJtse4DuR25X3pa4RYwdaDVMXDe9pFhxSp4MVMV"
   },
   "sell": {
-    "sellAmt": 7483003,
+    "sellAmt": 7482867,
     "minOutput": 1500000,
-    "proceeds": 3928913
+    "proceeds": 3928970
   },
   "results": [
     {
@@ -34,42 +34,42 @@
     {
       "name": "2 buy 8 lands + spend recorded",
       "pass": true,
-      "detail": "spent=8000000 yes=14966007 sig=5KHWRk89ZdSySomxMpuXoGp9uuBSGFhAuVxhA9P6n7sgFAE4jimTNJVuEth377THeVLuCkGTxLD9FAnbvuv9Jy6y"
+      "detail": "spent=8000000 yes=14965734 sig=366bASq4SqpGf3F8X2nCNCWJctNU2Ldwzjo9r2hRxxUGJ6Dks9eA9RdMZnDNwKx5Ca4wiEqHQ2rK8JoLJNznBHcU"
     },
     {
       "name": "3 sell credits exactly min_output",
       "pass": true,
-      "detail": "spent=6500000 expected=6500000 proceeds=3928913 yes 14966007->7483004 sig=5Jd4TSKWGHvnVf9TZtcUQTTmozNLHmrTvS6hNHnTbqRud6WsSnNuh3GL8xW59dhnEpJordeJe2uxQpnSowZXfSYi"
+      "detail": "spent=6500000 expected=6500000 proceeds=3928970 yes 14965734->7482867 sig=4RLc8zNEhyUX2rbTCL2G5gayqqPrfEHo9S95sTy273xhDGnL4hEwfcxW6QNuL17FRbpXrTPK7hfwdi9UfwqSvE99"
     },
     {
       "name": "4 buy back to cap lands",
       "pass": true,
-      "detail": "buyBack=3500000 spent=10000000 sig=4yW1MLEYdkbeeBuPRLWRQHWkgdrU5TYTARrZ5L5FeqkEHADwWNRwTxjwp6HjkE5A2Y8m1PEqQaeKHDEZCFq2mHJ4"
+      "detail": "buyBack=3500000 spent=10000000 sig=2e22iR6tpNCidbmw1Sxinao81CPKxTxkMKa9nbpgTuhN8MU2KbSKKpdfZajzAnZy3yu8AArVcv2k4wZmku2rtKL8"
     },
     {
       "name": "5 over-cap refused CapExceeded, zero funds move",
       "pass": true,
-      "detail": "code=6000 spent=10000000 usdc 92428913->92428913 yes 13905250->13905250 sig=5yDGhUvy2x8ANsDpHr4tJWdhzrnanGL9LsV4P32J1cCnVTGhcY3gnkhM5se4vAYDdDvQKMG6dZbxoEsSzDTVxFc6"
+      "detail": "code=6000 spent=10000000 usdc 92428970->92428970 yes 13904922->13904922 sig=4B4rKYmaHEJaKdjHcwPAehBPJR2FTje2N3o8ABBR4CLsWCFUcTYeeVW6zcQ8Qxkih5XBdxgxdr8C8aKhHcCTHy79"
     },
     {
       "name": "6 lying sell refused AmountMismatch",
       "pass": true,
-      "detail": "code=6003 spent=10000000 yes 13905250->13905250 sig=4w5ZFHaDHDAtmFGB5uFN2MNTzaEqV6P3boiH54sJei42ATqFDMHApL9HPs1s9oFXXnsCVKAHf4XCNvABrhvJaEnr"
+      "detail": "code=6003 spent=10000000 yes 13904922->13904922 sig=3zmCyG9kGrp5pMf4f5iWbqGQKNrUW31N9arshXFFrCJLXPG7wfTqbkid9Hr2mgwfGknEd9Kut5xPSt781cvQNGrz"
     },
     {
       "name": "7 YesToNo flip allowed, spent unchanged",
       "pass": true,
-      "detail": "spent=10000000 trades=4 no 0->2323460 yes 13905250->11905250 sig=2zmrxiMKptZCufXsL4A1RV8ssSeoByyDkGXKdvGnyGhA9BpUvr4vHxdkb6KMujVLsEWDUEDLrzGZ1HJrWXQS9N9F"
+      "detail": "spent=10000000 trades=4 no 0->2323639 yes 13904922->11904922 sig=3mDGGB3SThfMSRM5wABqG7ekX9RPVTu2hGFyrQrd8zAhsFjdeFyRcXgMdoS3y3L2NogwWH8jAEvZRnpnS5GYeksQ"
     },
     {
       "name": "8 sell at spent=0 saturates at 0",
       "pass": true,
-      "detail": "pre spent=0 yes=3654328 post spent=0 trades=1 proceeds=965626 sig=5ucRuKmEaC4Ztx6BwZG4Yk7hzmAmkz9HUeyjG8khN9hRMdoNFr9a2qCPQaxVq8efKXgF6VJ9DSQ6dD33shaE8GLP"
+      "detail": "pre spent=0 yes=3654219 post spent=0 trades=1 proceeds=965619 sig=2FjoDM4U5tCZ9AyDpJY7WrPvw6PLcyNPei2LAqzhB27HKpS3o9vYCZi4ADNXvMwf6bNSkBnybEiB3kNLGk4stbv1"
     },
     {
       "name": "9 direction >5 refused UnsupportedDirection",
       "pass": true,
-      "detail": "code=6002 sig=x4BhomKcAYFcFumUG9jE9b3Dj8EaaC8CvHW83nCTEQFuskzpH8ycTBBn4bARzKwP6sK66h5bkC1DifH215dY8JZ"
+      "detail": "code=6002 sig=3ZFEPvWmJKXqnLwJ7sppxKsLL22664tJpmgLmNF1hH7kvdkRULJtse4DuR25X3pa4RYwdaDVMXDe9pFhxSp4MVMV"
     }
   ],
   "passed": 9,
